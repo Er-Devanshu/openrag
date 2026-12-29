@@ -1,3 +1,4 @@
+
 # Python
 __pycache__/
 *.py[cod]
@@ -27,7 +28,7 @@ data/
 storage/
 
 # Model files and caches
-models/
+/models/
 .cache/
 .huggingface/
 
