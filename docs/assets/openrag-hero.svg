@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="520" viewBox="0 0 1600 520" role="img" aria-labelledby="title desc">
+  <title id="title">OpenRAG — Your knowledge, connected</title>
+  <desc id="desc">A clean blue and navy illustration showing documents flowing through a retrieval augmented generation platform into a grounded answer.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F8FBFF"/>
+      <stop offset="1" stop-color="#EEF5FF"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="violet" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#7C3AED"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#1D4ED8" flood-opacity=".13"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="520" rx="28" fill="url(#bg)"/>
+  <circle cx="1390" cy="40" r="210" fill="#DBEAFE" opacity=".45"/>
+  <circle cx="1030" cy="520" r="240" fill="#E0E7FF" opacity=".45"/>
+  <path d="M0 420 C280 340 390 500 690 405 S1190 330 1600 430" fill="none" stroke="#D8E7FF" stroke-width="2"/>
+  <g font-family="Inter,Segoe UI,Arial,sans-serif">
+    <g transform="translate(78 75)">
+      <rect width="58" height="58" rx="17" fill="url(#blue)"/>
+      <path d="M14 20 29 12 44 20 29 28Z M14 29 29 37 44 29 M14 38 29 46 44 38" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+      <text x="78" y="42" font-size="42" font-weight="750" fill="#0F172A">Open<tspan fill="#2563EB">RAG</tspan></text>
+    </g>
+    <text x="80" y="220" font-size="57" font-weight="760" letter-spacing="-1.8" fill="#0F172A">Your knowledge,</text>
+    <text x="80" y="286" font-size="57" font-weight="760" letter-spacing="-1.8" fill="#2563EB">connected.</text>
+    <text x="83" y="340" font-size="23" fill="#475569">Turn documents into searchable, context-aware,</text>
+    <text x="83" y="373" font-size="23" fill="#475569">citation-backed answers with a local-first RAG stack.</text>
+    <g transform="translate(83 414)">
+      <rect width="150" height="42" rx="21" fill="#DBEAFE"/>
+      <text x="75" y="27" text-anchor="middle" font-size="15" font-weight="700" fill="#1D4ED8">LOCAL-FIRST</text>
+      <rect x="164" width="155" height="42" rx="21" fill="#E0E7FF"/>
+      <text x="241" y="27" text-anchor="middle" font-size="15" font-weight="700" fill="#4338CA">MODULAR</text>
+      <rect x="333" width="168" height="42" rx="21" fill="#DCFCE7"/>
+      <text x="417" y="27" text-anchor="middle" font-size="15" font-weight="700" fill="#166534">EVIDENCE-LED</text>
+    </g>
+    <g filter="url(#shadow)">
+      <rect x="680" y="125" width="150" height="190" rx="18" fill="#fff" stroke="#BFDBFE" stroke-width="2"/>
+      <path d="M720 165h65v90h-65z" fill="#EFF6FF" stroke="#60A5FA" stroke-width="2"/>
+      <path d="M733 190h39M733 205h39M733 220h30" stroke="#3B82F6" stroke-width="4" stroke-linecap="round"/>
+      <rect x="701" y="273" width="108" height="25" rx="12" fill="#DBEAFE"/>
+      <text x="755" y="290" text-anchor="middle" font-size="13" font-weight="700" fill="#1D4ED8">PDF / TXT</text>
+      <rect x="1370" y="158" width="170" height="155" rx="18" fill="#fff" stroke="#BFDBFE" stroke-width="2"/>
+      <circle cx="1400" cy="193" r="12" fill="#22C55E"/>
+      <path d="m1394 193 5 5 9-11" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="1422" y="199" font-size="16" font-weight="700" fill="#0F172A">Grounded answer</text>
+      <path d="M1395 230h115M1395 249h100M1395 268h83" stroke="#94A3B8" stroke-width="7" stroke-linecap="round"/>
+      <rect x="1395" y="284" width="90" height="18" rx="9" fill="#DBEAFE"/>
+      <text x="1440" y="297" text-anchor="middle" font-size="11" font-weight="700" fill="#1D4ED8">SOURCES</text>
+    </g>
+    <path d="M842 220 C900 220 900 220 944 220" fill="none" stroke="url(#blue)" stroke-width="5" stroke-linecap="round"/>
+    <path d="m932 208 14 12-14 12" fill="none" stroke="#2563EB" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M1270 220h82" fill="none" stroke="url(#violet)" stroke-width="5" stroke-linecap="round"/>
+    <path d="m1340 208 14 12-14 12" fill="none" stroke="#7C3AED" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g filter="url(#shadow)">
+      <rect x="958" y="120" width="300" height="205" rx="28" fill="#fff" stroke="#93C5FD" stroke-width="2"/>
+      <rect x="984" y="146" width="248" height="150" rx="20" fill="#F8FAFF" stroke="#DBEAFE"/>
+      <path d="m1062 184 44-24 44 24-44 25z" fill="#2563EB"/>
+      <path d="m1062 199 44 25 44-25M1062 215l44 25 44-25" fill="none" stroke="#60A5FA" stroke-width="8" stroke-linejoin="round"/>
+      <text x="1106" y="272" text-anchor="middle" font-size="22" font-weight="750" fill="#0F172A">OpenRAG</text>
+      <text x="1106" y="347" text-anchor="middle" font-size="14" font-weight="650" fill="#64748B">INGEST  ·  RETRIEVE  ·  GENERATE</text>
+    </g>
+  </g>
+</svg>

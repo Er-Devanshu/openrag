@@ -1,775 +1,335 @@
- <div align="center">
-
-# ◈ OpenRAG
-
-### The open, local-first foundation for intelligent knowledge retrieval.
-
-**Turn private documents into searchable knowledge. Build grounded AI experiences. Keep control of your data.**
-
-<p>
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=18&duration=2800&pause=900&color=38BDF8&center=true&vCenter=true&width=700&lines=Ingest+documents.+Extract+knowledge.;Retrieve+relevant+context.+Generate+grounded+answers.;Local-first+AI.+Transparent+architecture.+Open+source." alt="OpenRAG animated tagline" />
-</p>
-
-<p>
-  <a href="https://github.com/Er-Devanshu/openrag">
-    <img src="https://img.shields.io/badge/Project-OpenRAG-0F172A?style=for-the-badge&logo=github&logoColor=white" alt="OpenRAG" />
-  </a>
-  <img src="https://img.shields.io/badge/Status-Active%20Development-0EA5E9?style=for-the-badge" alt="Active development" />
-  <img src="https://img.shields.io/badge/Architecture-Local--First-14B8A6?style=for-the-badge" alt="Local first" />
-  <img src="https://img.shields.io/badge/License-TBD-64748B?style=for-the-badge" alt="License to be selected" />
-</p>
-
-<p>
-  <a href="#-vision">Vision</a> ·
-  <a href="#-architecture">Architecture</a> ·
-  <a href="#-technology-decisions">Technology</a> ·
-  <a href="#-development-roadmap">Roadmap</a> ·
-  <a href="#-getting-started">Get Started</a>
-</p>
-
-</div>
-
----
-
-## 01 / The idea
-
-Most AI assistants are only as useful as the information they can access.
-
-But your knowledge is scattered across PDFs, notes, reports, technical documentation, and internal files. General-purpose language models do not automatically know what is inside those documents—and sending private information to an external service is not always desirable.
-
-**OpenRAG is being built to bridge that gap.**
-
-It is an open-source Retrieval-Augmented Generation platform designed to ingest documents, organize their contents, retrieve relevant evidence, and use that evidence to generate context-aware answers.
-
-The objective is not simply to build another chatbot.
-
-It is to build the knowledge infrastructure behind one.
-
-### The problem → the engineering response
-
-| The problem | OpenRAG's intended response |
-|---|---|
-| Knowledge is trapped in documents | Document ingestion and text extraction |
-| Large documents are difficult to search | Semantic chunking and embeddings |
-| Keyword search misses meaning | Semantic and hybrid retrieval |
-| Similarity search can return weak results | Reranking and relevance evaluation |
-| LLMs can produce unsupported answers | Context-grounded generation and citations |
-| External AI services introduce dependencies | Local inference architecture |
-| RAG systems are difficult to inspect | Explicit pipelines, metadata, and observability |
-
-> **Core principle:** retrieve evidence first, generate an answer second.
-
----
-
-## 02 / Product vision
-
 <div align="center">
 
-### From raw files to grounded intelligence
+<img src="docs/assets/openrag-hero.svg" alt="OpenRAG — Your knowledge, connected" width="100%">
+
+<p>
+  <a href="https://github.com/Er-Devanshu/openrag"><img src="https://img.shields.io/badge/Project-OpenRAG-2563EB?style=flat-square" alt="OpenRAG"></a>
+  <img src="https://img.shields.io/badge/Status-Active%20Development-0F766E?style=flat-square" alt="Active development">
+  <img src="https://img.shields.io/badge/Python-3.13-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.13">
+  <img src="https://img.shields.io/badge/API-FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI">
+  <img src="https://img.shields.io/badge/Platform-Local--First-4F46E5?style=flat-square" alt="Local first">
+</p>
+
+**An open, modular Retrieval-Augmented Generation platform for turning documents into searchable, evidence-backed answers.**
+
+[Overview](#-what-is-openrag) · [Architecture](#-how-it-works) · [Technology](#-technology) · [Roadmap](#-roadmap) · [Setup](#-getting-started)
 
 </div>
+
+---
+
+## The idea in 10 seconds
+
+**OpenRAG makes your documents usable by AI.**
+
+Upload documents, extract their content, organize that content into knowledge bases, retrieve relevant evidence for a question, and generate an answer grounded in the retrieved material.
+
+|  |  |  |  |
+|---|---|---|---|
+| **INGEST** | **PROCESS** | **RETRIEVE** | **ANSWER** |
+| Upload documents | Extract and prepare text | Find relevant evidence | Generate grounded responses |
+
+> **The principle:** the model should answer from relevant evidence—not rely only on what it remembers from training.
+
+## ✦ What is OpenRAG?
+
+OpenRAG is a project to build a complete, modular RAG application—not just a chatbot or a thin wrapper around a language model.
+
+It is designed around four engineering goals:
+
+- **Local-first development:** build and run the core workflow locally, without requiring a paid model API.
+- **Modular components:** keep storage, embeddings, retrieval, reranking, and inference behind replaceable boundaries.
+- **Traceable answers:** make it possible to connect generated answers to the documents and passages that support them.
+- **Measurable quality:** evaluate retrieval and answer quality rather than assuming that fluent output is correct.
+
+### Why build it?
+
+| Common RAG challenge | OpenRAG engineering direction |
+|---|---|
+| Information is buried in files | Document ingestion and text extraction |
+| Long documents are difficult to search | Chunking with source and page metadata |
+| Keyword matching misses meaning | Semantic and hybrid retrieval |
+| Similarity results may be poorly ranked | Reranking and relevance evaluation |
+| Answers can lack evidence | Context-grounded generation and citations |
+| Hosted services add cost and dependencies | Local inference architecture |
+
+## ◈ How it works
+
+The intended end-to-end workflow is:
 
 ```mermaid
 flowchart LR
-    A["📁 Documents"] --> B["⚙️ Ingestion"]
-    B --> C["🧩 Processing"]
-    C --> D["🔢 Embeddings"]
-    D --> E[("🗄️ Knowledge Index")]
-    F["💬 User Question"] --> G["🔎 Retrieval"]
-    E --> G
-    G --> H["🎯 Reranking"]
-    H --> I["🧠 Context Assembly"]
-    I --> J["🤖 Local LLM"]
-    J --> K["📚 Answer + Citations"]
+    A["📄 Documents"] --> B["Ingestion"]
+    B --> C["Text extraction"]
+    C --> D["Chunking"]
+    D --> E["Embeddings"]
+    E --> F[("Vector index")]
+    G["User question"] --> H["Retrieval"]
+    F --> H
+    H --> I["Reranking"]
+    I --> J["Context assembly"]
+    J --> K["LLM generation"]
+    K --> L["Answer + citations"]
 
-    classDef source fill:#172554,stroke:#3B82F6,color:#DBEAFE
-    classDef process fill:#164E63,stroke:#06B6D4,color:#CFFAFE
-    classDef storage fill:#312E81,stroke:#818CF8,color:#E0E7FF
-    classDef output fill:#14532D,stroke:#22C55E,color:#DCFCE7
-
-    class A,F source
-    class B,C,D,G,H,I process
-    class E storage
-    class J,K output
+    classDef input fill:#EFF6FF,stroke:#60A5FA,color:#1E3A8A
+    classDef process fill:#F0FDFA,stroke:#2DD4BF,color:#134E4A
+    classDef store fill:#EEF2FF,stroke:#818CF8,color:#312E81
+    classDef output fill:#F0FDF4,stroke:#4ADE80,color:#14532D
+    class A,G input
+    class B,C,D,E,H,I,J process
+    class F store
+    class K,L output
 ```
 
-### What the completed platform is intended to provide
+### The two main pipelines
 
-- **Knowledge bases:** organize documents into isolated collections.
-- **Document ingestion:** upload and process supported file types.
-- **Text processing:** extract, clean, and segment document content.
-- **Embedding generation:** represent text as vectors.
-- **Vector indexing:** persist searchable representations.
-- **Hybrid retrieval:** combine lexical and semantic signals.
-- **Reranking:** improve the relevance of retrieved passages.
-- **Grounded generation:** answer using retrieved context.
-- **Source citations:** expose the evidence behind answers.
-- **Evaluation:** measure retrieval and answer quality.
-- **Local-first execution:** keep the core development workflow independent of paid AI APIs.
+**1. Ingestion — prepare knowledge**
 
-These are product goals, not a claim that every feature is already implemented.
+1. Upload a supported document.
+2. Validate its type and size.
+3. Store the original file.
+4. Create its metadata record.
+5. Extract text.
+6. Normalize and split the text into chunks.
+7. Generate embeddings and index the chunks.
 
----
+**2. Retrieval and generation — answer a question**
 
-## 03 / Architecture
+1. Receive a user question.
+2. Retrieve candidate passages from the knowledge base.
+3. Combine lexical and semantic signals where appropriate.
+4. Rerank candidates.
+5. Assemble the most relevant context.
+6. Generate an answer using the selected model.
+7. Return the answer with source references.
 
-OpenRAG is being developed as a modular application. Each subsystem has a defined responsibility so that ingestion, retrieval, model inference, persistence, and the user interface can evolve independently.
+The full pipeline is the target architecture. The current implementation covers the initial backend, upload, storage, and extraction steps; later retrieval and generation stages are on the roadmap.
 
-### System architecture
+## Architecture
+
+OpenRAG separates the application into layers so that individual components can evolve without tightly coupling the entire system.
 
 ```mermaid
 flowchart TB
-    USER["👤 User"]
-
-    subgraph FRONTEND["Presentation Layer"]
-        WEB["Next.js Application"]
-        UI["Knowledge Bases · Documents · Chat"]
+    U["User"]
+    subgraph UI["Presentation — planned"]
+        N["Next.js · React · TypeScript"]
     end
-
-    subgraph API["Application Layer"]
-        FASTAPI["FastAPI"]
-        ROUTES["Versioned REST API"]
-        AUTH["Authentication (planned)"]
+    subgraph APP["Application"]
+        API["FastAPI · Versioned REST API"]
         KB["Knowledge Base Service"]
-        DOC["Document Service"]
+        DS["Document Service"]
+    end
+    subgraph RAG["RAG services — planned"]
+        EX["Extraction"]
+        CH["Chunking"]
+        EM["Embedding"]
+        RT["Retrieval"]
+        RR["Reranking"]
+        GE["Generation"]
+    end
+    subgraph PERSIST["Persistence"]
+        FS[("Local file storage")]
+        SQL[("SQLite metadata")]
+        VDB[("ChromaDB vectors — planned")]
+    end
+    subgraph MODEL["Model runtime — planned"]
+        EMB["BGE embedding model"]
+        LLM["Qwen + MLX-LM"]
     end
 
-    subgraph PIPELINE["RAG Pipeline"]
-        EXTRACT["Text Extraction"]
-        CLEAN["Text Normalization"]
-        CHUNK["Chunking"]
-        EMBED["Embedding Service"]
-        INDEX["Indexing"]
-        RETRIEVE["Retriever"]
-        RERANK["Reranker"]
-        PROMPT["Context & Prompt Assembly"]
-        GENERATE["Generation"]
-    end
-
-    subgraph DATA["Persistence Layer"]
-        SQL[("SQLite / Metadata")]
-        FILES[("Local File Storage")]
-        VECTOR[("ChromaDB / Vector Store")]
-    end
-
-    subgraph MODELS["Model Layer"]
-        EMB["Embedding Model"]
-        LLM["Local Language Model"]
-    end
-
-    USER --> WEB
-    WEB --> UI
-    UI --> FASTAPI
-    FASTAPI --> ROUTES
-    ROUTES --> KB
-    ROUTES --> DOC
-    KB --> SQL
-    DOC --> FILES
-    DOC --> EXTRACT
-    EXTRACT --> CLEAN --> CHUNK --> EMBED --> INDEX
-    EMBED --> EMB
-    INDEX --> VECTOR
-    ROUTES --> RETRIEVE
-    RETRIEVE --> VECTOR
-    RETRIEVE --> RERANK --> PROMPT --> GENERATE
-    GENERATE --> LLM
-    GENERATE --> ROUTES
+    U --> N --> API
+    API --> KB --> SQL
+    API --> DS --> FS
+    DS --> EX --> CH --> EM --> VDB
+    EM --> EMB
+    API --> RT
+    RT --> VDB --> RR --> GE --> LLM
 ```
 
-### Architectural boundaries
+### Component responsibilities
 
-| Layer | Responsibility |
-|---|---|
-| Frontend | User interaction, knowledge-base management, document workflows, chat |
-| API | Request validation, routing, application orchestration |
-| Services | Business logic and document lifecycle management |
-| RAG pipeline | Extraction, chunking, embeddings, retrieval, reranking, generation |
-| Metadata storage | Document records, knowledge-base metadata, processing state |
-| File storage | Original uploaded files |
-| Vector storage | Embeddings and searchable chunk metadata |
-| Model adapters | Embedding and language-model integration |
-
-### Document ingestion lifecycle
-
-```mermaid
-stateDiagram-v2
-    [*] --> Pending
-    Pending --> Processing: Start ingestion
-    Processing --> Completed: Extraction successful
-    Processing --> Failed: Processing error
-    Failed --> Processing: Retry
-    Completed --> [*]
-```
-
-### Ingestion pipeline
-
-```mermaid
-flowchart TD
-    A["Upload PDF / TXT"] --> B["Validate file"]
-    B --> C["Persist original file"]
-    C --> D["Create document record"]
-    D --> E["Extract text"]
-    E --> F{"Text available?"}
-    F -->|No| G["Mark failed"]
-    F -->|Yes| H["Normalize text"]
-    H --> I["Split into chunks"]
-    I --> J["Generate embeddings"]
-    J --> K["Persist vector index"]
-    K --> L["Mark completed"]
-```
-
-### Query and retrieval pipeline
-
-```mermaid
-flowchart TD
-    A["User question"] --> B["Query preprocessing"]
-    B --> C["Retrieve candidate chunks"]
-    C --> D["Lexical + semantic signals"]
-    D --> E["Candidate fusion"]
-    E --> F["Reranking"]
-    F --> G["Select relevant context"]
-    G --> H["Build grounded prompt"]
-    H --> I["Generate response"]
-    I --> J["Attach source references"]
-    J --> K["Return answer"]
-```
-
----
-
-## 04 / Technology decisions
-
-The technology stack is selected around maintainability, modularity, local development, and the ability to replace individual components without redesigning the entire platform.
-
-### Backend
-
-| Technology | Role | Why it is used |
+| Component | Responsibility | Current state |
 |---|---|---|
-| Python 3.13 | Core language | Strong AI/ML ecosystem |
-| FastAPI | API framework | Typed interfaces and asynchronous support |
-| Pydantic v2 | Validation | Explicit request and response contracts |
-| SQLAlchemy 2 | ORM | Structured persistence and relationships |
-| Alembic | Migrations | Version-controlled database schema |
-| SQLite | Initial metadata database | Simple local persistence |
-| Pytest | Testing | Repeatable automated verification |
+| FastAPI | HTTP API and request handling | Implemented |
+| Knowledge Base service | Create and list knowledge bases | Implemented |
+| Document service | Upload and manage document records | Implemented |
+| Local file storage | Store original uploaded files | Implemented |
+| Text extraction | Extract text from PDF and TXT | Implemented |
+| Chunking service | Split text into retrievable passages | Planned |
+| Embedding service | Convert text into vectors | Planned |
+| ChromaDB | Persist and query vector representations | Planned |
+| Retriever and reranker | Find and rank relevant passages | Planned |
+| Model adapter | Run local language-model inference | Planned |
+| Next.js frontend | User-facing application | Planned |
+
+## Technology
+
+The stack is selected to keep the initial development workflow lightweight while preserving room for more advanced retrieval and deployment.
+
+### Current backend
+
+| Technology | Purpose | Why it is here |
+|---|---|---|
+| Python 3.13 | Backend language | AI ecosystem and developer productivity |
+| FastAPI | REST API | Typed interfaces and asynchronous support |
+| Pydantic v2 | Data validation | Explicit request and response contracts |
+| SQLAlchemy 2 | ORM | Structured relational persistence |
+| Alembic | Database migrations | Versioned schema changes |
+| SQLite | Metadata database | Simple local persistence |
+| pypdf | PDF text extraction | Local document processing |
+| Pytest + HTTPX | Automated tests | Repeatable API and service tests |
 | Ruff | Linting and formatting | Consistent code quality |
-| pypdf | PDF extraction | Local PDF text extraction |
 
-### Frontend — planned
+### Planned retrieval and model stack
 
-| Technology | Role |
+| Technology | Intended role | Rationale |
+|---|---|---|
+| `BAAI/bge-small-en-v1.5` | Embeddings | Compact English embedding model |
+| ChromaDB | Vector database | Embedded persistent vector storage |
+| Cross-encoder | Reranking | Improve ordering of retrieved candidates |
+| `Qwen/Qwen3-8B-MLX-4bit` | Language model | Local inference on Apple Silicon |
+| MLX-LM | Inference runtime | Apple Silicon model execution |
+
+### Planned frontend
+
+| Technology | Intended role |
 |---|---|
 | Next.js | Application framework |
-| React | Component architecture |
+| React | UI component model |
 | TypeScript | Type safety |
 | Tailwind CSS | Styling |
 | shadcn/ui | Interface components |
 
-### Retrieval and model stack — planned
-
-| Technology | Role | Selection rationale |
-|---|---|---|
-| `BAAI/bge-small-en-v1.5` | Embeddings | Compact English embedding model |
-| ChromaDB | Vector storage | Embedded persistent vector database |
-| Cross-encoder | Reranking | More precise relevance scoring |
-| `Qwen/Qwen3-8B-MLX-4bit` | Language model | Local model execution on Apple Silicon |
-| MLX-LM | Inference runtime | Apple Silicon-oriented model execution |
-
 ### Why these choices?
 
-**FastAPI instead of Flask**
+- **FastAPI over a minimal Flask API:** typed request/response models, dependency injection, and API documentation are useful foundations for a multi-service application.
+- **SQLAlchemy over ad hoc SQL throughout:** relationships and persistence logic remain organized as the data model grows.
+- **SQLite initially:** no separate database server is required during local development. A server database can be introduced when deployment requirements justify it.
+- **ChromaDB rather than building a vector store:** the project can focus on retrieval design and evaluation instead of implementing vector indexing from scratch.
+- **MLX-LM for local Apple Silicon inference:** supports the local-first development goal. A separate inference adapter will be needed for Linux or other deployment environments.
+- **Next.js rather than a prototype-only UI:** the target is a complete application experience.
 
-OpenRAG needs typed request contracts, API documentation, dependency injection, and a clear service interface. FastAPI provides these capabilities directly.
+**Explicit non-goals for the current development setup:** Docker, Ollama, and mandatory paid inference APIs.
 
-**SQLAlchemy instead of handwritten SQL everywhere**
+## Development status
 
-The project needs relationships between knowledge bases, documents, and future processing entities. An ORM provides a consistent persistence abstraction while still allowing explicit SQL when needed.
-
-**SQLite initially instead of PostgreSQL**
-
-The first objective is to build and verify the complete local workflow. SQLite removes infrastructure overhead during early development. A future deployment can introduce a server database where the operational requirements justify it.
-
-**ChromaDB instead of building a vector database**
-
-The project should focus on retrieval architecture and evaluation rather than reinventing vector indexing and persistence.
-
-**Local inference instead of depending on hosted APIs**
-
-The goal is to make private, local-first workflows possible, reduce external service dependencies, and understand the model execution layer directly.
-
-**Next.js instead of a prototype-only interface**
-
-The intended result is a complete application experience, not just a demonstration interface.
-
-### What OpenRAG deliberately avoids
-
-- No Docker requirement in the current development workflow.
-- No Ollama dependency.
-- No mandatory paid model API.
-- No storing uploaded document binaries in the metadata database.
-- No treating similarity search alone as a complete RAG solution.
-- No claiming that planned components are already operational.
-
----
-
-## 05 / Development roadmap
-
-The project is being built in phases. Each phase should leave behind a testable, working increment rather than a collection of disconnected components.
-
-<details open>
-<summary><strong>Phase 0 — Repository and engineering foundation</strong> · Completed</summary>
-
-- [x] Repository structure
-- [x] Python virtual environment
-- [x] Backend package configuration
-- [x] Environment configuration
-- [x] Git ignore rules
-- [x] FastAPI application foundation
-- [x] Health endpoint
-- [x] Ruff and Pytest configuration
-
-</details>
-
-<details open>
-<summary><strong>Phase 1 — Backend and metadata foundation</strong> · Completed</summary>
-
-- [x] SQLAlchemy setup
-- [x] SQLite configuration
-- [x] Knowledge Base model
-- [x] Document model
-- [x] Database session management
-- [x] Alembic configuration
-- [x] Initial database migration
-- [x] Knowledge Base create and list APIs
-- [x] API tests
-
-</details>
-
-<details open>
-<summary><strong>Phase 2 — Document upload and extraction</strong> · Completed</summary>
-
-- [x] PDF and TXT upload
-- [x] File type validation
-- [x] 10 MB upload limit
-- [x] Unique stored filenames
-- [x] Local filesystem storage
-- [x] Document-to-Knowledge-Base association
-- [x] PDF text extraction
-- [x] TXT text extraction
-- [x] Processing status tracking
-- [x] Extraction error handling
-- [x] Extracted-text endpoint
-- [x] Database migration for extracted content
-- [x] Automated tests
-- [x] Real PDF ingestion verified
-
-</details>
-
-<details>
-<summary><strong>Phase 3 — Text processing and chunking</strong> · Planned</summary>
-
-- [ ] Text normalization
-- [ ] Header and paragraph-aware splitting
-- [ ] Configurable chunk size
-- [ ] Configurable chunk overlap
-- [ ] Chunk metadata
-- [ ] Page and source tracking
-- [ ] Chunk persistence
-- [ ] Chunking unit tests
-
-</details>
-
-<details>
-<summary><strong>Phase 4 — Embedding infrastructure</strong> · Planned</summary>
-
-- [ ] Embedding service interface
-- [ ] BGE model integration
-- [ ] Batch embedding
-- [ ] Embedding dimension validation
-- [ ] Model configuration
-- [ ] Embedding tests
-
-</details>
-
-<details>
-<summary><strong>Phase 5 — Vector indexing</strong> · Planned</summary>
-
-- [ ] ChromaDB integration
-- [ ] Persistent collections
-- [ ] Knowledge-base isolation
-- [ ] Chunk-to-vector mapping
-- [ ] Index creation and updates
-- [ ] Document deletion and re-indexing
-- [ ] Index consistency tests
-
-</details>
-
-<details>
-<summary><strong>Phase 6 — Retrieval engine</strong> · Planned</summary>
-
-- [ ] Semantic search
-- [ ] Metadata filtering
-- [ ] Top-K configuration
-- [ ] Similarity score handling
-- [ ] Retrieval result schema
-- [ ] Retrieval evaluation dataset
-
-</details>
-
-<details>
-<summary><strong>Phase 7 — Hybrid retrieval and reranking</strong> · Planned</summary>
-
-- [ ] Lexical retrieval
-- [ ] Semantic retrieval
-- [ ] Candidate fusion
-- [ ] Cross-encoder reranking
-- [ ] Context selection
-- [ ] Retrieval quality comparison
-
-</details>
-
-<details>
-<summary><strong>Phase 8 — Local model inference</strong> · Planned</summary>
-
-- [ ] MLX-LM integration
-- [ ] Model loading configuration
-- [ ] Inference adapter
-- [ ] Prompt construction
-- [ ] Generation parameters
-- [ ] Error and timeout handling
-- [ ] Model response tests
-
-</details>
-
-<details>
-<summary><strong>Phase 9 — RAG orchestration and chat</strong> · Planned</summary>
-
-- [ ] End-to-end RAG service
-- [ ] Context assembly
-- [ ] Citation mapping
-- [ ] Conversation management
-- [ ] Streaming responses
-- [ ] Grounding and refusal behavior
-- [ ] End-to-end tests
-
-</details>
-
-<details>
-<summary><strong>Phase 10 — Frontend application</strong> · Planned</summary>
-
-- [ ] Next.js application setup
-- [ ] Application layout and navigation
-- [ ] Knowledge-base dashboard
-- [ ] Document upload interface
-- [ ] Document processing status
-- [ ] Chat interface
-- [ ] Streaming answer display
-- [ ] Source citation viewer
-- [ ] Error and empty states
-- [ ] Responsive design
-
-</details>
-
-<details>
-<summary><strong>Phase 11 — Security and access control</strong> · Planned</summary>
-
-- [ ] Authentication
-- [ ] User-level ownership
-- [ ] Knowledge-base access control
-- [ ] Upload hardening
-- [ ] Input validation
-- [ ] Resource limits
-- [ ] Secure configuration handling
-
-</details>
-
-<details>
-<summary><strong>Phase 12 — Evaluation and observability</strong> · Planned</summary>
-
-- [ ] Retrieval evaluation dataset
-- [ ] Recall@K
-- [ ] Precision@K
-- [ ] Mean Reciprocal Rank
-- [ ] nDCG@K
-- [ ] Answer relevance
-- [ ] Faithfulness
-- [ ] Context precision and recall
-- [ ] Latency tracking
-- [ ] Structured logging
-- [ ] Pipeline diagnostics
-
-</details>
-
-<details>
-<summary><strong>Phase 13 — Deployment and production hardening</strong> · Planned</summary>
-
-- [ ] Deployment architecture
-- [ ] Linux-compatible inference adapter
-- [ ] Production database configuration
-- [ ] Background ingestion workers
-- [ ] CI pipeline
-- [ ] Deployment documentation
-- [ ] Monitoring and operational health
-- [ ] Backup and recovery strategy
-- [ ] Performance testing
-- [ ] Security review
-
-</details>
-
----
-
-## 06 / Current implementation status
-
-This section distinguishes working functionality from future architecture.
-
-### Implemented today
+The project is being developed incrementally. The status below separates implemented functionality from the intended end state.
 
 | Capability | Status |
 |---|---|
-| FastAPI application | Implemented |
-| Health endpoint | Implemented |
-| SQLite database | Implemented |
-| SQLAlchemy models | Implemented |
-| Alembic migrations | Implemented |
-| Knowledge Base APIs | Implemented |
-| PDF/TXT upload | Implemented |
-| Local file storage | Implemented |
-| PDF/TXT text extraction | Implemented |
-| Ingestion status management | Implemented |
-| Extracted-text retrieval endpoint | Implemented |
-| Automated backend tests | Implemented |
+| FastAPI application and health endpoint | <img src="https://img.shields.io/badge/Implemented-16A34A?style=flat-square" alt="Implemented"> |
+| SQLite, SQLAlchemy, Alembic | <img src="https://img.shields.io/badge/Implemented-16A34A?style=flat-square" alt="Implemented"> |
+| Knowledge Base create/list APIs | <img src="https://img.shields.io/badge/Implemented-16A34A?style=flat-square" alt="Implemented"> |
+| PDF/TXT upload and local storage | <img src="https://img.shields.io/badge/Implemented-16A34A?style=flat-square" alt="Implemented"> |
+| PDF/TXT text extraction | <img src="https://img.shields.io/badge/Implemented-16A34A?style=flat-square" alt="Implemented"> |
+| Ingestion status and error handling | <img src="https://img.shields.io/badge/Implemented-16A34A?style=flat-square" alt="Implemented"> |
+| Text chunking | <img src="https://img.shields.io/badge/Next-2563EB?style=flat-square" alt="Next"> |
+| Embeddings and vector indexing | <img src="https://img.shields.io/badge/Planned-64748B?style=flat-square" alt="Planned"> |
+| Hybrid retrieval and reranking | <img src="https://img.shields.io/badge/Planned-64748B?style=flat-square" alt="Planned"> |
+| Local LLM and grounded chat | <img src="https://img.shields.io/badge/Planned-64748B?style=flat-square" alt="Planned"> |
+| Frontend, authentication, evaluation | <img src="https://img.shields.io/badge/Planned-64748B?style=flat-square" alt="Planned"> |
 
-### Not yet implemented
+### Last recorded verification
 
-| Capability | Status |
-|---|---|
-| Chunking | Planned |
-| Embedding generation | Planned |
-| ChromaDB indexing | Planned |
-| Hybrid retrieval | Planned |
-| Reranking | Planned |
-| Local LLM integration | Planned |
-| Grounded chat and citations | Planned |
-| Frontend | Planned |
-| Authentication | Planned |
-| Evaluation dashboard | Planned |
+- Alembic migration: `0002 (head)`
+- Ruff: all checks passed
+- Pytest: 11 tests passed
+- Real PDF ingestion: completed successfully
+- Extracted text: retrieved and inspected through the API
 
-### Current verification
+These are development checks from the last recorded run, not a claim of production readiness.
 
-- Database migration reached `0002 (head)`.
-- Ruff check passed.
-- Pytest: **11 tests passed** at the last recorded verification.
-- Real PDF ingestion completed successfully.
-- Extracted text was retrieved through the API and inspected.
+## Roadmap
 
-These are development verification results, not a claim of production readiness.
-
----
-
-## 07 / API overview
-
-The backend exposes a versioned API under `/api/v1`.
-
-### Currently implemented endpoints
-
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | `/` | API welcome response |
-| GET | `/health` | Health check |
-| POST | `/api/v1/knowledge-bases` | Create a knowledge base |
-| GET | `/api/v1/knowledge-bases` | List knowledge bases |
-| POST | `/api/v1/knowledge-bases/{knowledge_base_id}/documents` | Upload a document |
-| POST | `/api/v1/knowledge-bases/{knowledge_base_id}/documents/{document_id}/ingest` | Extract document text |
-| GET | `/api/v1/knowledge-bases/{knowledge_base_id}/documents/{document_id}/text` | Retrieve extracted text |
-
-### Planned API groups
-
-| API group | Intended responsibility |
-|---|---|
-| `/knowledge-bases` | Knowledge-base lifecycle |
-| `/documents` | Document management |
-| `/chunks` | Chunk inspection and management |
-| `/retrieval` | Search and retrieval |
-| `/chat` | RAG conversations |
-| `/models` | Model configuration |
-| `/evaluations` | Evaluation runs and metrics |
-
----
-
-## 08 / Data model direction
-
-The metadata model will evolve with the pipeline.
+The roadmap is organized around working milestones. Each phase should deliver a testable increment.
 
 ```mermaid
-erDiagram
-    KNOWLEDGE_BASE ||--o{ DOCUMENT : contains
-    DOCUMENT ||--o{ CHUNK : produces
-    CHUNK ||--o| VECTOR_RECORD : indexed_as
-    KNOWLEDGE_BASE ||--o{ CONVERSATION : owns
-    CONVERSATION ||--o{ MESSAGE : contains
-    MESSAGE ||--o{ CITATION : references
-    DOCUMENT ||--o{ CITATION : cited_by
+flowchart TD
+    P0["0 · Repository foundation"] --> P1["1 · Backend and metadata"]
+    P1 --> P2["2 · Document ingestion"]
+    P2 --> P3["3 · Text processing and chunking"]
+    P3 --> P4["4 · Embedding infrastructure"]
+    P4 --> P5["5 · Vector indexing"]
+    P5 --> P6["6 · Retrieval engine"]
+    P6 --> P7["7 · Hybrid retrieval and reranking"]
+    P7 --> P8["8 · Local model inference"]
+    P8 --> P9["9 · RAG orchestration and citations"]
+    P9 --> P10["10 · Frontend application"]
+    P10 --> P11["11 · Security and access control"]
+    P11 --> P12["12 · Evaluation and observability"]
+    P12 --> P13["13 · Deployment and hardening"]
 
-    KNOWLEDGE_BASE {
-        string id PK
-        string name
-        string description
-        datetime created_at
-    }
-
-    DOCUMENT {
-        string id PK
-        string knowledge_base_id FK
-        string filename
-        string stored_filename
-        string status
-        text extracted_text
-        text error_message
-    }
-
-    CHUNK {
-        string id PK
-        string document_id FK
-        integer chunk_index
-        text content
-        json metadata
-    }
-
-    VECTOR_RECORD {
-        string id PK
-        string chunk_id FK
-        string collection_name
-    }
-
-    CONVERSATION {
-        string id PK
-        string knowledge_base_id FK
-        datetime created_at
-    }
-
-    MESSAGE {
-        string id PK
-        string conversation_id FK
-        string role
-        text content
-    }
-
-    CITATION {
-        string id PK
-        string message_id FK
-        string document_id FK
-        string chunk_id
-    }
+    classDef done fill:#DCFCE7,stroke:#16A34A,color:#14532D
+    classDef next fill:#DBEAFE,stroke:#2563EB,color:#1E3A8A
+    classDef future fill:#F1F5F9,stroke:#94A3B8,color:#334155
+    class P0,P1,P2 done
+    class P3 next
+    class P4,P5,P6,P7,P8,P9,P10,P11,P12,P13 future
 ```
 
-The diagram represents the intended data model. Only the Knowledge Base and Document foundations are currently implemented.
+| Phase | Deliverable | Status |
+|---|---|---|
+| 0 | Repository and engineering foundation | Complete |
+| 1 | Backend and metadata foundation | Complete |
+| 2 | Document upload and extraction | Complete |
+| 3 | Text normalization and chunking | Next |
+| 4 | Embedding infrastructure | Planned |
+| 5 | Vector indexing | Planned |
+| 6 | Retrieval engine | Planned |
+| 7 | Hybrid retrieval and reranking | Planned |
+| 8 | Local model inference | Planned |
+| 9 | RAG orchestration, chat, citations | Planned |
+| 10 | Frontend application | Planned |
+| 11 | Security and access control | Planned |
+| 12 | Evaluation and observability | Planned |
+| 13 | Deployment and production hardening | Planned |
 
----
+## API overview
 
-## 09 / Evaluation philosophy
+All versioned endpoints use the `/api/v1` prefix.
 
-A RAG system should not be judged only by whether it produces fluent answers.
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/` | API welcome response |
+| `GET` | `/health` | Health check |
+| `POST` | `/api/v1/knowledge-bases` | Create a knowledge base |
+| `GET` | `/api/v1/knowledge-bases` | List knowledge bases |
+| `POST` | `/api/v1/knowledge-bases/{knowledge_base_id}/documents` | Upload a document |
+| `POST` | `/api/v1/knowledge-bases/{knowledge_base_id}/documents/{document_id}/ingest` | Extract document text |
+| `GET` | `/api/v1/knowledge-bases/{knowledge_base_id}/documents/{document_id}/text` | Retrieve extracted text |
 
-It should be measured on whether it retrieves the right evidence and uses that evidence correctly.
+Future API groups are expected for chunks, retrieval, chat, model configuration, and evaluation.
 
-### Retrieval quality
+## Getting started
 
-| Metric | What it measures |
-|---|---|
-| Recall@K | Whether relevant passages appear in the top K results |
-| Precision@K | How many retrieved passages are relevant |
-| MRR | How highly the first relevant result is ranked |
-| nDCG@K | Quality of ranking with graded relevance |
+### Requirements
 
-### Generation quality
-
-| Metric | What it measures |
-|---|---|
-| Faithfulness | Whether the answer is supported by its context |
-| Answer relevance | Whether the response addresses the question |
-| Context precision | Whether retrieved context is useful |
-| Context recall | Whether the required evidence was retrieved |
-
-### Operational performance
-
-- Ingestion duration
-- Embedding throughput
-- Retrieval latency
-- Reranking latency
-- Time to first generated token
-- End-to-end response latency
-- Memory consumption
-
-Evaluation will be introduced alongside the retrieval and generation pipeline, rather than treating quality as an afterthought.
-
----
-
-## 10 / Local-first development environment
-
-OpenRAG is being developed on Apple Silicon.
-
-| Resource | Development environment |
-|---|---|
-| Machine | Apple Silicon M4 Max |
-| Memory | 32 GB |
-| Storage | 1 TB |
-| Operating system | macOS |
-| Python | 3.13 |
-| JavaScript runtime | Node.js 22 |
-| Package manager | npm |
-
-The selected MLX model runtime is intended for Apple Silicon development. A future deployment architecture will require a separate inference adapter for compatible Linux or GPU environments.
-
-### Design goals
-
-1. Run the core development workflow locally.
-2. Avoid mandatory paid inference APIs.
-3. Keep original files outside the metadata database.
-4. Keep model integration behind replaceable interfaces.
-5. Separate metadata persistence from vector indexing.
-6. Make the pipeline testable at each stage.
-
----
-
-## 11 / Getting started
-
-### Prerequisites
-
-- macOS or another supported Python environment
+- macOS or a compatible Python environment
 - Python 3.13
 - Git
-- A terminal
 
-### Clone the repository
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/Er-Devanshu/openrag.git
 cd openrag
 ```
 
-### Create and activate the virtual environment
+### 2. Create a virtual environment
 
 ```bash
 python3.13 -m venv .venv
 source .venv/bin/activate
 ```
 
-### Install the backend
-
-```bash
-cd backend
-python -m pip install --upgrade pip
-python -m pip install -e ".[dev]"
-```
-
-### Configure environment variables
-
-From the repository root:
+### 3. Configure the environment
 
 ```bash
 cp .env.example .env
 ```
 
-The current example configuration:
+The root `.env.example` currently contains:
 
 ```dotenv
 OPENRAG_APP_NAME=OpenRAG
@@ -780,15 +340,21 @@ OPENRAG_API_V1_PREFIX=/api/v1
 OPENRAG_DATABASE_URL=sqlite:///./openrag.db
 ```
 
-### Apply database migrations
+### 4. Install the backend
 
-From `backend/`:
+```bash
+cd backend
+python -m pip install --upgrade pip
+python -m pip install -e ".[dev]"
+```
+
+### 5. Apply database migrations
 
 ```bash
 python -m alembic -c alembic.ini upgrade head
 ```
 
-### Run the backend
+### 6. Start the API
 
 ```bash
 python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
@@ -796,13 +362,13 @@ python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 
 The API is available at:
 
-- API: `http://127.0.0.1:8000`
+- API root: `http://127.0.0.1:8000`
 - Health: `http://127.0.0.1:8000/health`
-- API documentation: `http://127.0.0.1:8000/docs`
+- Interactive API docs: `http://127.0.0.1:8000/docs`
 
-### Run tests and linting
+### 7. Run quality checks
 
-From `backend/`:
+From the `backend/` directory:
 
 ```bash
 python -m pytest
@@ -810,118 +376,66 @@ python -m ruff check .
 python -m ruff format --check .
 ```
 
----
+## Evaluation strategy
 
-## 12 / Engineering principles
+A useful RAG system must be evaluated on retrieval quality, answer quality, and operational performance—not fluency alone.
 
-OpenRAG is guided by a few engineering principles.
+| Area | Metric | What it tells us |
+|---|---|---|
+| Retrieval | Recall@K | Whether relevant passages are retrieved |
+| Retrieval | Precision@K | How many retrieved passages are relevant |
+| Retrieval | MRR | How early the first relevant passage appears |
+| Retrieval | nDCG@K | How well results are ranked by relevance |
+| Generation | Faithfulness | Whether the answer is supported by context |
+| Generation | Answer relevance | Whether the answer addresses the question |
+| Context | Context precision/recall | Whether the selected evidence is useful and sufficient |
+| Operations | Latency and throughput | How efficiently the pipeline runs |
 
-**Modularity over coupling**
+These metrics are planned; no benchmark results are claimed yet.
 
-The embedding provider, vector store, and LLM should be replaceable without rewriting the application.
+## Engineering principles
 
-**Evidence over confident guessing**
+1. **Modularity over coupling** — model providers and storage engines should be replaceable.
+2. **Evidence over guesswork** — answers should be grounded in retrieved passages.
+3. **Measurement over intuition** — retrieval and generation quality should be tested.
+4. **Local control over hidden dependencies** — the development workflow should not require paid AI APIs.
+5. **Incremental delivery over premature complexity** — build and verify each phase before adding the next.
+6. **Honest project status** — implemented functionality and planned capabilities must remain clearly distinguished.
 
-Answers should be grounded in retrieved context, with source references where possible.
+## Security and data handling
 
-**Measurability over intuition**
+The current implementation validates supported upload types and file sizes, uses server-generated storage filenames, stores original files on the local filesystem, and keeps document metadata in SQLite.
 
-Retrieval and generation quality should be evaluated using explicit metrics and repeatable datasets.
+The security roadmap includes authentication, ownership and access control, stronger upload hardening, resource limits, secure configuration, prompt-injection-aware context handling, and privacy-conscious logging.
 
-**Local control over hidden dependencies**
+Local storage is a development architecture choice, not a complete security guarantee.
 
-The core development experience should not require a paid external AI service.
+## Contributing
 
-**Incremental delivery over premature complexity**
+Issues, bug reports, architectural feedback, and contributions are welcome.
 
-Each phase should produce a working, testable component.
+Before submitting a substantial change:
 
-**Transparent status over marketing claims**
+1. Open an issue to discuss the problem or proposed design.
+2. Keep changes focused and preserve service boundaries.
+3. Add or update tests where behavior changes.
+4. Run Pytest and Ruff.
+5. Update documentation when interfaces or behavior change.
 
-The README and documentation should distinguish implemented capabilities from planned capabilities.
+## Project status and license
 
----
+OpenRAG is under active development. The backend foundation and initial document ingestion workflow are implemented; chunking, embeddings, retrieval, model inference, and the frontend are planned.
 
-## 13 / Security and data handling
-
-The current development implementation uses local file storage and SQLite metadata persistence.
-
-The intended security work includes:
-
-- File type and size validation.
-- Server-generated storage filenames.
-- Knowledge-base ownership and isolation.
-- Authentication and authorization.
-- Safe handling of untrusted document contents.
-- Resource limits for ingestion and inference.
-- Secure management of environment configuration.
-- Protection against prompt injection in retrieved document content.
-- Logging that avoids exposing sensitive document contents.
-
-Security hardening remains part of the roadmap. Local storage alone should not be interpreted as a complete security model.
-
----
-
-## 14 / Future direction
-
-The longer-term goal is to evolve OpenRAG from a local RAG implementation into a modular knowledge platform.
-
-Potential future capabilities include:
-
-- Multiple document formats.
-- Advanced parsing and layout-aware extraction.
-- Configurable chunking strategies.
-- Hybrid search and query expansion.
-- Multiple embedding providers.
-- Replaceable local and remote inference adapters.
-- Streaming chat with citations.
-- Conversation memory.
-- Evaluation and observability dashboards.
-- Multi-user access control.
-- Background ingestion workers.
-- Deployment profiles for local and cloud environments.
-
-These enhancements will be prioritized based on engineering value and measured system performance.
-
----
-
-## 15 / Contributing
-
-Contributions, bug reports, design discussions, and architectural feedback are welcome.
-
-A useful contribution should:
-
-1. Address a clearly defined problem.
-2. Preserve the modular architecture.
-3. Include tests where appropriate.
-4. Pass Ruff checks.
-5. Include documentation for new behavior.
-6. Avoid introducing unnecessary infrastructure dependencies.
-
-Please open an issue before making substantial architectural changes.
-
----
-
-## 16 / Project status and license
-
-OpenRAG is under active development.
-
-The project is being developed incrementally, with the backend foundation and initial document ingestion workflow implemented. The retrieval, embedding, model inference, and frontend components remain on the roadmap.
-
-**License:** To be selected before the first formal public release. Until then, do not assume that the repository is licensed for unrestricted reuse.
+**License: not yet selected.** Until a license is added to the repository, do not assume that the code is available for unrestricted reuse.
 
 ---
 
 <div align="center">
 
-### ◈ OpenRAG
+**OpenRAG** · Your documents. Your knowledge. Your retrieval pipeline.
 
-**Your documents. Your knowledge. Your retrieval pipeline.**
+Built incrementally, with transparent engineering and evidence-grounded AI as the goal.
 
-Built in the open, one engineering milestone at a time.
-
-[Repository](https://github.com/Er-Devanshu/openrag) · [Issues](https://github.com/Er-Devanshu/openrag/issues)
-
-<sub>Designed for transparency, modularity, and locally controlled AI workflows.</sub>
+[GitHub Repository](https://github.com/Er-Devanshu/openrag) · [Report an Issue](https://github.com/Er-Devanshu/openrag/issues)
 
 </div>
