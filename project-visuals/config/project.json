@@ -1,0 +1,281 @@
+
+{
+  "schema_version": "1.0",
+  "project": {
+    "name": "OpenRAG",
+    "tagline": "Open-source knowledge intelligence",
+    "description": "A modular, multimodal and agentic retrieval-augmented generation platform."
+  },
+  "statuses": {
+    "implemented": {
+      "label": "Implemented",
+      "description": "Present in the repository."
+    },
+    "in_progress": {
+      "label": "In progress",
+      "description": "Currently being developed."
+    },
+    "planned": {
+      "label": "Planned",
+      "description": "Part of the intended architecture."
+    },
+    "verified": {
+      "label": "Verified",
+      "description": "Implemented and validated through the relevant checks."
+    }
+  },
+  "architecture": [
+    {
+      "id": "experience",
+      "number": "01",
+      "name": "Experience layer",
+      "description": "User applications and interaction",
+      "status": "planned",
+      "components": [
+        "Web application",
+        "Knowledge workspace",
+        "Chat and research interface"
+      ]
+    },
+    {
+      "id": "api",
+      "number": "02",
+      "name": "API and access",
+      "description": "Application entry points and access control",
+      "status": "implemented",
+      "components": [
+        "FastAPI application",
+        "Versioned REST API",
+        "Health endpoint"
+      ]
+    },
+    {
+      "id": "persistence",
+      "number": "03",
+      "name": "Persistence layer",
+      "description": "Application data and source storage",
+      "status": "implemented",
+      "components": [
+        "SQLAlchemy models",
+        "Alembic migrations",
+        "SQLite development database",
+        "Local document storage"
+      ]
+    },
+    {
+      "id": "ingestion",
+      "number": "04",
+      "name": "Source ingestion",
+      "description": "Connect and extract source material",
+      "status": "implemented",
+      "components": [
+        "PDF and TXT uploads",
+        "Document validation",
+        "Text extraction",
+        "Ingestion status tracking"
+      ]
+    },
+    {
+      "id": "knowledge",
+      "number": "05",
+      "name": "Knowledge processing",
+      "description": "Prepare evidence for retrieval",
+      "status": "planned",
+      "components": [
+        "Intelligent chunking",
+        "Metadata enrichment",
+        "Embeddings",
+        "Knowledge graph",
+        "Open Knowledge Format"
+      ]
+    },
+    {
+      "id": "retrieval",
+      "number": "06",
+      "name": "Retrieval intelligence",
+      "description": "Find and rank relevant evidence",
+      "status": "planned",
+      "components": [
+        "Vector retrieval",
+        "Lexical retrieval",
+        "Hybrid search",
+        "Reranking",
+        "GraphRAG"
+      ]
+    },
+    {
+      "id": "orchestration",
+      "number": "07",
+      "name": "Model and agent orchestration",
+      "description": "Coordinate specialist intelligence",
+      "status": "planned",
+      "components": [
+        "Open-weight model registry",
+        "Task-based model routing",
+        "LangChain integrations",
+        "LangGraph workflows",
+        "Specialist agents"
+      ]
+    },
+    {
+      "id": "evaluation",
+      "number": "08",
+      "name": "Independent evaluation",
+      "description": "Validate evidence and generated results",
+      "status": "planned",
+      "components": [
+        "Retrieval evaluation",
+        "Grounding and citation checks",
+        "Hallucination detection",
+        "Quality scoring",
+        "Retry and abstention policies"
+      ]
+    }
+  ],
+  "roadmap": [
+    {
+      "id": "foundation",
+      "number": "01",
+      "name": "Platform foundation",
+      "subtitle": "Build the core",
+      "status": "implemented",
+      "milestones": [
+        "Repository and backend structure",
+        "API and database foundation",
+        "Knowledge base management",
+        "PDF and TXT ingestion"
+      ]
+    },
+    {
+      "id": "knowledge",
+      "number": "02",
+      "name": "Knowledge intelligence",
+      "subtitle": "Make information searchable",
+      "status": "planned",
+      "milestones": [
+        "Document chunking",
+        "Embedding pipeline",
+        "Vector database",
+        "Hybrid retrieval and reranking"
+      ]
+    },
+    {
+      "id": "connected",
+      "number": "03",
+      "name": "Connected knowledge",
+      "subtitle": "Expand the evidence base",
+      "status": "planned",
+      "milestones": [
+        "Live web research",
+        "Persistent URL ingestion",
+        "Source provenance and freshness",
+        "Open Knowledge Format"
+      ]
+    },
+    {
+      "id": "multimodal",
+      "number": "04",
+      "name": "Multimodal intelligence",
+      "subtitle": "Understand more than text",
+      "status": "planned",
+      "milestones": [
+        "Image and OCR processing",
+        "Structured data and tables",
+        "Audio transcription",
+        "Video understanding"
+      ]
+    },
+    {
+      "id": "agentic",
+      "number": "05",
+      "name": "Agentic intelligence",
+      "subtitle": "Coordinate specialist models",
+      "status": "planned",
+      "milestones": [
+        "Model registry and routing",
+        "LangGraph orchestration",
+        "Specialist agent workflows",
+        "Independent evaluation"
+      ]
+    },
+    {
+      "id": "production",
+      "number": "06",
+      "name": "Production intelligence",
+      "subtitle": "Operate with confidence",
+      "status": "planned",
+      "milestones": [
+        "Authentication and permissions",
+        "Observability and governance",
+        "Scalable deployment",
+        "Performance and reliability"
+      ]
+    }
+  ],
+  "knowledge_flow": [
+    {
+      "id": "connect",
+      "number": "01",
+      "name": "Connect",
+      "description": "Documents, websites and data",
+      "status": "implemented"
+    },
+    {
+      "id": "extract",
+      "number": "02",
+      "name": "Extract",
+      "description": "Read and extract source content",
+      "status": "implemented"
+    },
+    {
+      "id": "normalize",
+      "number": "03",
+      "name": "Normalize",
+      "description": "Clean, enrich and structure evidence",
+      "status": "planned"
+    },
+    {
+      "id": "index",
+      "number": "04",
+      "name": "Index",
+      "description": "Chunk, embed and index knowledge",
+      "status": "planned"
+    },
+    {
+      "id": "retrieve",
+      "number": "05",
+      "name": "Retrieve",
+      "description": "Search, filter and rerank evidence",
+      "status": "planned"
+    },
+    {
+      "id": "reason",
+      "number": "06",
+      "name": "Reason",
+      "description": "Coordinate models and specialist agents",
+      "status": "planned"
+    },
+    {
+      "id": "evaluate",
+      "number": "07",
+      "name": "Evaluate",
+      "description": "Check grounding, quality and citations",
+      "status": "planned"
+    },
+    {
+      "id": "respond",
+      "number": "08",
+      "name": "Respond",
+      "description": "Deliver an evidence-backed answer",
+      "status": "planned"
+    }
+  ],
+  "provenance": [
+    "Original source",
+    "Source location",
+    "Ingestion timestamp",
+    "Content version",
+    "Evidence references",
+    "Verification state"
+  ]
+}

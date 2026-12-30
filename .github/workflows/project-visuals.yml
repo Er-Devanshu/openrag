@@ -1,0 +1,41 @@
+
+name: Project Visuals
+
+on:
+  push:
+    paths:
+      - "project-visuals/**"
+      - ".github/workflows/project-visuals.yml"
+  pull_request:
+    paths:
+      - "project-visuals/**"
+      - ".github/workflows/project-visuals.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate project diagrams
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Run generator tests
+        run: |
+          python -m unittest discover \
+            -s project-visuals/tests \
+            -p "test_*.py" \
+            -v
+
+      - name: Check generated diagrams
+        run: |
+          python project-visuals/generator/generate.py --check
