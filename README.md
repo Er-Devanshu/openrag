@@ -1,204 +1,138 @@
-
-<div align="center">
+ <div align="center">
 
 <img src="docs/assets/openrag-hero.svg" alt="OpenRAG — Your knowledge, connected" width="100%">
 
 <p>
-  <img src="https://img.shields.io/badge/Status-Active%20Development-0F766E?style=flat-square" alt="Active development">
+  <img src="https://img.shields.io/badge/Status-Active%20Development-477A65?style=flat-square" alt="Active development">
   <img src="https://img.shields.io/badge/Python-3.13-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.13">
   <img src="https://img.shields.io/badge/API-FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI">
-  <img src="https://img.shields.io/badge/AI-LangChain%20%2B%20LangGraph-1C3C3C?style=flat-square" alt="LangChain and LangGraph">
-  <img src="https://img.shields.io/badge/Models-Open%20Source-16A34A?style=flat-square" alt="Open source models">
-  <img src="https://img.shields.io/badge/Deployment-Local--First-4F46E5?style=flat-square" alt="Local first">
+  <img src="https://img.shields.io/badge/Architecture-Modular-7764A8?style=flat-square" alt="Modular architecture">
+  <img src="https://img.shields.io/badge/Models-Open%20Source-477A65?style=flat-square" alt="Open-source model direction">
+  <img src="https://img.shields.io/badge/Development-Local--First-555555?style=flat-square" alt="Local first">
 </p>
 
 # OpenRAG
 
-### An open-source, multimodal knowledge intelligence platform.
+### Open-source knowledge intelligence.
 
-Connect documents, websites, images, structured data and other knowledge sources. Coordinate specialist models and agents. Retrieve evidence, evaluate answers and produce traceable intelligence.
+Connect knowledge. Retrieve evidence. Coordinate intelligence. Evaluate results.
 
-**Not just a chatbot. A modular AI knowledge system.**
+**A modular, multimodal and agent-oriented Retrieval-Augmented Generation platform.**
 
-[Architecture](#-architecture) · [Capabilities](#-capabilities) · [Technology](#-technology-stack) · [Roadmap](#-roadmap) · [Getting Started](#-getting-started)
+[Architecture](#architecture) · [Capabilities](#capabilities) · [Technology](#technology-stack) · [Roadmap](#roadmap) · [Getting Started](#getting-started)
 
 </div>
 
 ---
 
-## 01 — The vision
+## 01. The vision
 
-Most RAG applications follow a relatively simple pattern:
+Traditional RAG applications often follow a simple pipeline:
 
-`Upload document → Retrieve chunks → Ask LLM → Generate answer`
+`Upload → Chunk → Embed → Retrieve → Generate`
 
-OpenRAG is being designed to go further.
+OpenRAG is being developed to go beyond that pattern.
 
-The goal is to build a platform that can understand information from multiple sources and modalities, organize it into reusable knowledge, select the right retrieval strategy, coordinate specialist models and agents, and independently evaluate the results.
+The objective is to build an extensible knowledge intelligence platform that can:
 
-A knowledge base should not be limited to uploaded PDFs. It should be able to combine internal documents, public websites, images, spreadsheets, databases and other supported sources.
+- Connect information from multiple sources.
+- Understand documents, images, tables and other modalities.
+- Organize information into reusable, traceable knowledge.
+- Select appropriate retrieval strategies for different questions.
+- Coordinate specialist models, agents and deterministic tools.
+- Independently evaluate evidence and generated responses.
+- Deliver answers with transparent citations and provenance.
 
-The platform should also distinguish between information that is merely available, information that is relevant, and information that has been verified.
+The central design principle is straightforward:
 
-### The OpenRAG principles
+**A fluent answer is not necessarily a reliable answer. OpenRAG is designed to make evidence, traceability and evaluation fundamental to the system.**
 
-| Principle | What it means |
+### Engineering principles
+
+| Principle | Design direction |
 |---|---|
-| Multi-source knowledge | Combine uploaded files, web sources, databases and other connectors. |
-| Multimodal understanding | Work towards text, images, tables, audio and video. |
-| Evidence-first retrieval | Connect answers to the underlying evidence and provenance. |
-| Source-aware intelligence | Let users configure source priorities independently of trust and reliability. |
-| Specialist execution | Assign different tasks to appropriate models, agents and deterministic tools. |
-| Independent evaluation | Validate retrieval, reasoning, citations and answer quality. |
-| Open-source models | Build around open-weight models and self-hosted inference. |
-| Modular architecture | Keep models, storage, retrieval and orchestration replaceable. |
+| Evidence-first | Responses should be grounded in retrievable evidence. |
+| Multi-source | Knowledge should not be limited to uploaded documents. |
+| Multimodal | Support different information formats through specialized processing. |
+| Source-aware | Separate source priority, authority, relevance and freshness. |
+| Specialized intelligence | Assign tasks to suitable models, agents or deterministic tools. |
+| Independent evaluation | Validate retrieval, grounding, citations and response quality. |
+| Open-source ecosystem | Use software and models compatible with the project's open-source policy. |
+| Modular by design | Keep storage, models, retrieval and orchestration replaceable. |
 
-## 02 — What OpenRAG is designed to become
+## 02. Architecture
 
-OpenRAG brings together seven major capabilities.
+OpenRAG is organized into independent layers. Each layer has a defined responsibility and should communicate through explicit interfaces.
 
-| Capability | Purpose |
-|---|---|
-| Knowledge ingestion | Collect information from documents, websites and connected sources. |
-| Document intelligence | Extract, classify, normalize and enrich information. |
-| Knowledge management | Maintain provenance, trust, freshness, relationships and versions. |
-| Retrieval intelligence | Search using semantic, lexical, hybrid and graph-based strategies. |
-| Multi-model orchestration | Assign work to specialist models and agents. |
-| Evaluation and quality | Validate evidence, accuracy, citations and safety. |
-| Knowledge interface | Deliver answers, research reports, analytics and source exploration. |
+### System architecture
 
-These are architectural goals. They are not all implemented in the current repository.
+![OpenRAG architecture overview](project-visuals/output/architecture-overview.svg)
 
-## 03 — Architecture
+The architecture separates the application experience, API, persistence, ingestion, knowledge processing, retrieval, orchestration and evaluation.
 
-The platform is organized into independent layers with explicit interfaces.
+**Current implementation:** API and access, persistence and initial PDF/TXT ingestion.
 
-```mermaid
-flowchart TB
-    USER["User / Application"]
-
-    subgraph SOURCE["1. Knowledge Sources"]
-        DOC["Documents"]
-        WEB["Internet / Websites"]
-        IMG["Images / Diagrams"]
-        TAB["Spreadsheets / Databases"]
-        AV["Audio / Video"]
-    end
-
-    subgraph INGEST["2. Multimodal Ingestion"]
-        CON["Source Connectors"]
-        EXT["Extraction / OCR / Transcription"]
-        NORM["Normalization / Metadata"]
-    end
-
-    subgraph KNOW["3. Knowledge Management"]
-        OKF["OKF-compatible Knowledge"]
-        PROV["Provenance / Trust / Freshness"]
-        GRAPH["Entity and Relationship Graph"]
-    end
-
-    subgraph RET["4. Retrieval Intelligence"]
-        VEC["Vector Search"]
-        LEX["Lexical Search"]
-        HYB["Hybrid Retrieval"]
-        GR["Graph Retrieval"]
-        RANK["Reranking / Fusion"]
-    end
-
-    subgraph AGENT["5. Model and Agent Intelligence"]
-        ORCH["LangGraph Orchestrator"]
-        RES["Research Specialist"]
-        ANA["Analytics Specialist"]
-        REA["Reasoning Specialist"]
-        GEN["Generation Specialist"]
-    end
-
-    subgraph EVAL["6. Independent Evaluation"]
-        E1["Evidence Evaluator"]
-        E2["Grounding and Citation Evaluator"]
-        E3["Quality and Safety Evaluator"]
-    end
-
-    OUT["7. Evidence-backed Response"]
-
-    USER --> CON
-    DOC --> CON
-    WEB --> CON
-    IMG --> CON
-    TAB --> CON
-    AV --> CON
-
-    CON --> EXT --> NORM --> OKF
-    OKF --> PROV
-    OKF --> GRAPH
-
-    USER --> ORCH
-    PROV --> VEC
-    PROV --> LEX
-    GRAPH --> GR
-
-    VEC --> HYB
-    LEX --> HYB
-    GR --> RANK
-    HYB --> RANK
-
-    ORCH --> RES
-    ORCH --> ANA
-    ORCH --> REA
-    RANK --> REA
-    RES --> REA
-    ANA --> REA
-    REA --> GEN
-
-    GEN --> E1 --> E2 --> E3
-    E3 --> OUT
-    E2 -. "Insufficient evidence" .-> ORCH
-```
+The remaining intelligence layers represent the intended architecture and are not yet implemented.
 
 ### Architectural boundaries
 
-| Layer | Owns |
+| Layer | Responsibility |
 |---|---|
-| Source connectors | External source access and ingestion contracts |
-| Document intelligence | Extraction, normalization, classification and chunking |
-| Knowledge management | Provenance, trust, versions and OKF representation |
-| Retrieval | Candidate generation, ranking, filtering and graph traversal |
-| Agent orchestration | Workflow state, routing, execution and retries |
-| Evaluation | Quality checks, thresholds and acceptance decisions |
-| Application API | Authentication, authorization and user-facing contracts |
+| Experience | Knowledge workspace, chat, research and application interfaces |
+| API and access | REST endpoints, validation and access control |
+| Persistence | Application metadata, database models and source storage |
+| Ingestion | Source connectors, file validation and extraction |
+| Knowledge processing | Chunking, metadata enrichment and knowledge representation |
+| Retrieval intelligence | Search, filtering, ranking and graph traversal |
+| Model orchestration | Model selection, workflow state and specialist execution |
+| Independent evaluation | Evidence validation, grounding and acceptance decisions |
 
 The API should not contain model-specific implementation logic. Model execution and retrieval should be accessed through dedicated services and adapters.
 
-## 04 — Knowledge sources
+## 03. Capabilities
 
-OpenRAG is intended to support multiple source types within one knowledge base.
+The following capabilities define the intended product direction. Their implementation status is tracked separately in the repository.
 
-| Source type | Examples | Planned processing |
+### 3.1 Multi-source knowledge
+
+OpenRAG is intended to bring different information sources into a unified knowledge environment.
+
+| Source | Examples | Intended processing |
 |---|---|---|
-| Documents | PDF, TXT, DOCX, PPTX | Extraction, normalization and chunking |
-| Images | PNG, JPEG, screenshots | OCR, visual understanding and metadata |
-| Websites | URLs, documentation, public pages | Fetching, parsing and indexing |
+| Documents | PDF, TXT, DOCX, PPTX | Extraction, classification and chunking |
+| Images | PNG, JPEG, screenshots | OCR and visual understanding |
+| Websites | URLs, documentation, public pages | Crawling, parsing and indexing |
 | Structured data | CSV, XLSX, SQL | Schema discovery and structured querying |
 | Audio | Meetings, recordings | Transcription and segmentation |
-| Video | Recordings, demonstrations | Frame extraction, transcription and timestamps |
+| Video | Demonstrations, recordings | Frame extraction and timestamped evidence |
 
-### Two internet knowledge modes
+### 3.2 Internet knowledge
+
+Two distinct modes are planned.
 
 **Live web research**
 
-Retrieve information at query time. Useful for recent developments, external research and questions that require current information.
+Retrieve external information at query time for current research and questions that require recent information.
 
 **Persistent web knowledge**
 
-Allow users to add websites, documentation portals or selected domains to a knowledge base. Crawl permitted pages, index them, and refresh them according to a configurable policy.
+Allow users to add URLs, documentation portals or selected domains to a knowledge base. Index permitted content and refresh it according to configurable policies.
 
-These modes share the same evidence and provenance architecture, but have different refresh and freshness requirements.
+Both modes should preserve source attribution and provenance.
 
-### Source priority and trust are separate
+### 3.3 Source priority versus trust
 
-Users should be able to configure the importance of different source categories.
+Source preference and source reliability must not be treated as the same thing.
 
-For example:
+OpenRAG will maintain separate signals:
+
+- **Source priority:** how strongly a user wants a source category considered.
+- **Source authority:** how authoritative the source is.
+- **Evidence quality:** how directly evidence supports a claim.
+- **Freshness:** how current the information is.
+- **Relevance:** how closely the evidence addresses the question.
+
+Illustrative source-priority configuration:
 
 | Source category | Example priority |
 |---|---:|
@@ -207,44 +141,34 @@ For example:
 | Images and diagrams | 15% |
 | Structured data | 15% |
 
-These percentages are illustrative.
+These values are examples, not fixed defaults.
 
-OpenRAG will distinguish:
+A high source priority must never automatically make weak or outdated evidence trustworthy. Retrieval and evaluation should consider these signals independently.
 
-- **Source priority:** user preference for which sources should influence retrieval.
-- **Source authority:** how authoritative the source is.
-- **Evidence quality:** how directly the evidence supports a claim.
-- **Freshness:** how current the information is.
-- **Relevance:** how closely the evidence matches the request.
+## 04. Knowledge representation and provenance
 
-A high source priority must not automatically make weak or outdated evidence trustworthy.
+### Open Knowledge Format
 
-The retrieval engine will use these as separate ranking and policy signals, not as a single arbitrary confidence score.
+OpenRAG plans to support the [Open Knowledge Format (OKF)](https://github.com/open-knowledge-format/open-knowledge-format) as an interoperable representation for curated knowledge.
 
-## 05 — Knowledge representation: Open Knowledge Format
+OKF provides a portable, human-readable approach to organizing knowledge using Markdown and structured metadata.
 
-OpenRAG plans to support the **Open Knowledge Format (OKF)** as an interoperable representation for curated knowledge.
-
-OKF is a vendor-neutral specification based on Markdown files with YAML frontmatter. It provides a portable way to represent knowledge that can be authored, consumed and exchanged by humans and different AI systems.
-
-Official specification: https://github.com/open-knowledge-format/open-knowledge-format
-
-### Why OKF?
+The intended benefits include:
 
 - Portable knowledge representation.
-- Human-readable Markdown.
-- Structured metadata through YAML frontmatter.
-- Knowledge bundles that can be versioned and exchanged.
-- Separation between source data and curated knowledge.
-- Interoperability across different agents and frameworks.
+- Human-readable content.
+- Structured metadata.
+- Versionable knowledge bundles.
+- Interoperability between tools and AI systems.
+- Separation between original source material and curated knowledge.
 
-### How OpenRAG will use it
+### Conceptual knowledge organization
 
 ```text
-Knowledge Base
+Knowledge Base/
 │
 ├── sources/
-│   ├── uploaded-documents/
+│   ├── documents/
 │   ├── websites/
 │   ├── images/
 │   └── structured-data/
@@ -266,30 +190,43 @@ Knowledge Base
     └── graph/
 ```
 
-This is a conceptual organization, not a claim that every directory is part of the OKF specification.
+This is a conceptual organization, not a claim that every directory belongs to the OKF specification.
 
-OpenRAG will retain original source evidence separately from generated and curated knowledge. OKF compatibility will be implemented against the published specification version selected during development.
+OpenRAG will retain original evidence separately from generated and curated knowledge. Compatibility will be implemented against the published specification version selected during development.
 
-**Trust rule:** generated knowledge must not automatically become verified knowledge. Provenance and verification state must remain explicit.
+**Trust rule:** generated knowledge must not automatically become verified knowledge.
 
-## 06 — Retrieval intelligence
+### Evidence provenance
 
-OpenRAG will support multiple retrieval strategies rather than relying on vector similarity alone.
+Every knowledge record should be able to preserve:
 
-| Retrieval strategy | Purpose |
+- Original source.
+- Source location.
+- Ingestion timestamp.
+- Content version.
+- Evidence references.
+- Verification state.
+
+![OpenRAG knowledge lifecycle](project-visuals/output/knowledge-flow.svg)
+
+## 05. Retrieval intelligence
+
+OpenRAG will use multiple retrieval strategies rather than relying exclusively on vector similarity.
+
+| Strategy | Purpose |
 |---|---|
 | Semantic search | Find conceptually related evidence |
-| Lexical search | Find exact terms, identifiers and phrases |
+| Lexical search | Match exact terms, identifiers and phrases |
 | Hybrid retrieval | Combine semantic and lexical candidates |
-| Metadata filtering | Restrict by date, source, type or permissions |
+| Metadata filtering | Restrict results by date, source, type or permissions |
 | Reranking | Improve candidate ordering |
-| Graph retrieval | Follow relationships between entities and concepts |
-| Query expansion | Improve retrieval for ambiguous or complex questions |
-| Query decomposition | Break complex requests into smaller retrieval tasks |
+| Graph retrieval | Explore relationships between entities and concepts |
+| Query expansion | Improve retrieval for ambiguous questions |
+| Query decomposition | Break complex questions into smaller tasks |
 
 ### GraphRAG
 
-Graph-based retrieval will be introduced as a complementary strategy.
+Graph-based retrieval will complement vector and lexical search.
 
 For example:
 
@@ -305,33 +242,13 @@ Factory
                            +---- contributes to -> Production Downtime
 ```
 
-This makes it possible to answer questions involving relationships across documents, structured records and other evidence.
+This approach can help answer questions involving relationships across documents, structured records and other evidence.
 
-Graph retrieval will not replace vector or lexical retrieval. The orchestrator will select the appropriate strategy based on the question and knowledge available.
+Graph retrieval will not replace vector or lexical retrieval. The orchestrator should select strategies according to the question and available knowledge.
 
-## 07 — Multi-model and multi-agent intelligence
+## 06. Multi-model and multi-agent intelligence
 
-OpenRAG is designed around specialist execution rather than requiring one LLM to perform every task.
-
-LangChain provides model and tool abstractions. LangGraph provides explicit workflow orchestration. Deep Agents provides a higher-level harness for more complex tasks such as planning, delegation and context management.
-
-### The open-source LangChain stack
-
-| Component | Responsibility | Adoption |
-|---|---|---|
-| LangChain | Model, tool and agent abstractions | Core framework |
-| LangGraph | Stateful workflow orchestration | Core runtime |
-| Deep Agents | Planning, subagents and long-running tasks | Advanced phase |
-| LangChain integrations | Provider and infrastructure adapters | Selective |
-| MCP integrations | Standardized external tool connections | Later phase |
-
-Official resources:
-
-- LangChain: https://docs.langchain.com/oss/python/langchain/overview
-- LangGraph: https://docs.langchain.com/oss/python/langgraph/overview
-- Deep Agents: https://docs.langchain.com/oss/python/deepagents/overview
-
-**Open-source ecosystem policy:** OpenRAG will not depend on LangSmith hosted services, managed agent runtimes or proprietary model APIs as mandatory infrastructure.
+OpenRAG is designed around specialist execution rather than requiring one model to perform every task.
 
 ### Specialist teams
 
@@ -345,482 +262,43 @@ Official resources:
 | Generation | Response construction and citations |
 | Evaluation | Independent quality and safety validation |
 
-A team does not necessarily require a separate LLM. It may use a specialist model, a deterministic tool or a combination of both.
+A specialist team does not necessarily require a separate LLM. It may use a specialist model, a deterministic tool or a combination of both.
 
-### Model strategy
+### Orchestration ecosystem
 
-OpenRAG will use a model registry and routing layer to select appropriate models by task.
+| Component | Intended responsibility |
+|---|---|
+| LangChain | Model, tool and agent abstractions |
+| LangGraph | Stateful workflow orchestration |
+| Deep Agents | Advanced planning, delegation and context management |
+| MCP integrations | Standardized external tool connections |
 
-The model strategy includes:
+Official documentation:
 
-1. Start with established open-weight models.
-2. Benchmark candidate models against representative tasks.
-3. Select models according to quality, latency, memory and licensing.
-4. Fine-tune only where evaluation demonstrates a meaningful benefit.
-5. Keep model execution behind replaceable adapters.
+- [LangChain](https://docs.langchain.com/oss/python/langchain/overview)
+- [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview)
+- [Deep Agents](https://docs.langchain.com/oss/python/deepagents/overview)
+
+These are planned integrations, not dependencies of the current ingestion implementation.
+
+OpenRAG will prioritize self-hosted and open-source infrastructure rather than making proprietary hosted AI services mandatory.
+
+### Model selection and routing
+
+A model registry and routing layer will select suitable models according to the task.
+
+The strategy includes:
+
+1. Select models compatible with the project's open-source policy.
+2. Benchmark candidates against representative tasks.
+3. Evaluate quality, latency, memory and licensing.
+4. Fine-tune only when measured evaluation demonstrates meaningful improvement.
+5. Keep inference behind replaceable adapters.
 
 Training a foundation model from scratch is outside the initial scope.
 
-## 08 — Independent evaluation
+## 07. Independent evaluation
 
 Evaluation is a first-class subsystem, not an optional final step.
 
-The system should not assume that a fluent response is a correct response, nor should one generation model be the sole judge of its own output.
-
-### Evaluator responsibilities
-
-| Evaluator | Responsibility |
-|---|---|
-| Retrieval evaluator | Check whether relevant evidence was retrieved |
-| Relevance evaluator | Check whether evidence addresses the request |
-| Grounding evaluator | Check whether claims are supported |
-| Citation evaluator | Check whether citations support the associated claims |
-| Hallucination evaluator | Identify unsupported assertions |
-| Completeness evaluator | Check whether important parts of the question were answered |
-| Safety evaluator | Apply safety and policy checks |
-| Final quality evaluator | Decide whether the response meets acceptance criteria |
-
-### Evaluation workflow
-
-```mermaid
-flowchart TD
-    A["Candidate answer"] --> B["Evidence validation"]
-    B --> C["Grounding and citation checks"]
-    C --> D["Quality and safety checks"]
-    D --> E{"Acceptance criteria met?"}
-    E -->|Yes| F["Return answer"]
-    E -->|No| G{"Retry budget available?"}
-    G -->|Yes| H["Identify failure"]
-    H --> I["Improve retrieval or generation"]
-    I --> A
-    G -->|No| J["Return qualified answer or abstain"]
-```
-
-The evaluator may reject an answer, request more evidence or trigger another generation attempt. Retry budgets and explicit acceptance thresholds will prevent uncontrolled loops.
-
-### Evaluation metrics
-
-| Area | Metrics |
-|---|---|
-| Retrieval | Recall@K, Precision@K, MRR, nDCG |
-| Generation | Faithfulness, answer relevance |
-| Grounding | Claim support and citation correctness |
-| Operations | Latency, throughput and resource consumption |
-| Agents | Task completion, tool success and execution reliability |
-
-Evaluation datasets and regression tests will be maintained as the platform grows.
-
-## 09 — Technology stack
-
-The architecture separates the application framework, model ecosystem and infrastructure.
-
-### Backend and application
-
-| Technology | Responsibility |
-|---|---|
-| Python 3.13 | Backend language |
-| FastAPI | Versioned REST API |
-| Pydantic v2 | Validation and schemas |
-| SQLAlchemy 2 | Relational ORM |
-| Alembic | Database migrations |
-| SQLite | Initial local metadata database |
-| PostgreSQL | Planned production relational database |
-
-### AI and orchestration
-
-| Technology | Intended responsibility |
-|---|---|
-| LangChain | Model and tool abstractions |
-| LangGraph | Workflow orchestration |
-| Deep Agents | Advanced agent harness |
-| Hugging Face ecosystem | Open model access and execution |
-| MLX / MLX-LM | Local inference on Apple Silicon |
-| BGE family | Embedding and reranking candidates |
-| ChromaDB | Initial vector database |
-| OpenTelemetry | Instrumentation and tracing |
-
-### Knowledge and retrieval
-
-| Technology | Intended responsibility |
-|---|---|
-| OKF | Portable curated knowledge representation |
-| ChromaDB | Vector indexing |
-| PostgreSQL | Structured metadata and relationships |
-| BM25 / lexical engine | Keyword retrieval |
-| Graph storage | Entity and relationship retrieval |
-| Custom ranking services | Source-aware retrieval and fusion |
-
-The graph storage and lexical engine will be selected after benchmarking the initial retrieval requirements.
-
-### Multimodal processing
-
-Candidate capabilities include:
-
-- PDF and office document extraction.
-- OCR and layout-aware processing.
-- Image understanding and visual embeddings.
-- Table extraction.
-- Audio transcription.
-- Video frame extraction and timestamped evidence.
-
-The exact model and library choices will be made per modality after testing compatibility, licensing and resource requirements.
-
-### Frontend
-
-| Technology | Responsibility |
-|---|---|
-| Next.js | Application framework |
-| React | UI |
-| TypeScript | Type safety |
-| Tailwind CSS | Styling |
-| shadcn/ui | Interface components |
-
-### Testing and quality
-
-| Technology | Responsibility |
-|---|---|
-| Pytest | Backend tests |
-| HTTPX | API tests |
-| Ruff | Python linting and formatting |
-| TypeScript checks | Frontend type safety |
-| Evaluation datasets | Retrieval and generation quality |
-| OpenTelemetry | Instrumentation |
-
-## 10 — Local-first and open-source model policy
-
-OpenRAG is designed to prioritize open-source software, open-weight models and self-hosted infrastructure.
-
-The project will avoid mandatory dependencies on proprietary model APIs.
-
-### Local development
-
-The initial development environment targets Apple Silicon.
-
-The inference architecture will be adapter-based so that the model runtime can change without rewriting the RAG pipeline.
-
-### Resource management
-
-Multiple specialist models do not need to be loaded simultaneously.
-
-OpenRAG will progressively introduce:
-
-- Model registry.
-- Task-based model routing.
-- Model loading and unloading.
-- Memory-aware scheduling.
-- Concurrency controls.
-- Inference profiling.
-
-### Model selection policy
-
-Before adopting a model, evaluate:
-
-- License and usage restrictions.
-- Task-specific quality.
-- Context length.
-- Memory requirements.
-- Inference latency.
-- Quantization support.
-- Runtime compatibility.
-- Reproducibility.
-
-The project will document model licenses separately from the software license of OpenRAG.
-
-## 11 — Development status
-
-The repository currently contains the initial backend foundation and document ingestion workflow.
-
-The following table distinguishes implemented functionality from planned capabilities.
-
-| Capability | Status |
-|---|---|
-| FastAPI application and health endpoint | Implemented |
-| SQLAlchemy and Alembic foundation | Implemented |
-| Knowledge Base create/list APIs | Implemented |
-| PDF/TXT upload | Implemented |
-| Local file storage | Implemented |
-| PDF/TXT text extraction | Implemented |
-| Ingestion status and error handling | Implemented |
-| Document chunking and provenance | Next |
-| LangChain integration | Planned |
-| LangGraph workflows | Planned |
-| Embedding generation | Planned |
-| ChromaDB indexing | Planned |
-| Hybrid retrieval and reranking | Planned |
-| Internet source connectors | Planned |
-| OKF compatibility | Planned |
-| Multimodal ingestion | Planned |
-| GraphRAG | Planned |
-| Specialist model routing | Planned |
-| Independent evaluators | Planned |
-| Deep Agents | Planned |
-| Frontend | Planned |
-| Authentication and authorization | Planned |
-| Production deployment | Planned |
-
-### Last recorded verification
-
-The last recorded development checks included:
-
-- Alembic migration `0002 (head)`.
-- Ruff checks passing.
-- 11 pytest tests passing.
-- PDF ingestion completing successfully.
-- Extracted text retrieved through the API.
-
-These are historical development results, not a claim that the current repository has been freshly tested or is production-ready.
-
-## 12 — Roadmap
-
-The roadmap prioritizes a reliable foundation before introducing complex multi-agent behavior.
-
-```mermaid
-flowchart TD
-    P0["00 · Repository foundation"]
-    P1["01 · Backend and metadata"]
-    P2["02 · Document ingestion"]
-    P3["03 · Document intelligence and chunking"]
-    P4["04 · Embedding and vector indexing"]
-    P5["05 · Retrieval and reranking"]
-    P6["06 · LangChain and LangGraph integration"]
-    P7["07 · Local model inference"]
-    P8["08 · Grounded RAG and citations"]
-    P9["09 · Web and multi-source knowledge"]
-    P10["10 · OKF and knowledge management"]
-    P11["11 · Multimodal ingestion"]
-    P12["12 · GraphRAG"]
-    P13["13 · Specialist agents and model routing"]
-    P14["14 · Independent evaluation"]
-    P15["15 · Frontend and user experience"]
-    P16["16 · Security and governance"]
-    P17["17 · Fine-tuning and optimization"]
-    P18["18 · Production deployment"]
-
-    P0 --> P1 --> P2 --> P3 --> P4 --> P5
-    P5 --> P6 --> P7 --> P8 --> P9
-    P9 --> P10 --> P11 --> P12 --> P13
-    P13 --> P14 --> P15 --> P16 --> P17 --> P18
-
-    classDef done fill:#DCFCE7,stroke:#16A34A,color:#14532D
-    classDef next fill:#DBEAFE,stroke:#2563EB,color:#1E3A8A
-    classDef future fill:#F1F5F9,stroke:#94A3B8,color:#334155
-
-    class P0,P1,P2 done
-    class P3 next
-    class P4,P5,P6,P7,P8,P9,P10,P11,P12,P13,P14,P15,P16,P17,P18 future
-```
-
-| Phase | Milestone | Status |
-|---|---|---|
-| 00–02 | Repository, backend and ingestion foundation | Complete |
-| 03 | Document intelligence and chunking | Next |
-| 04–05 | Embeddings, indexing and retrieval | Planned |
-| 06–08 | LangChain, LangGraph, local inference and grounded RAG | Planned |
-| 09–10 | Web sources and OKF knowledge management | Planned |
-| 11–12 | Multimodal processing and GraphRAG | Planned |
-| 13–14 | Specialist agents and evaluation | Planned |
-| 15–16 | Frontend, security and governance | Planned |
-| 17–18 | Fine-tuning, optimization and deployment | Planned |
-
-Each milestone must include implementation, tests and documentation before the next major capability is introduced.
-
-## 13 — Repository structure
-
-```text
-openrag/
-│
-├── backend/
-│   ├── app/
-│   │   ├── api/
-│   │   │   └── v1/
-│   │   ├── core/
-│   │   ├── db/
-│   │   ├── models/
-│   │   ├── schemas/
-│   │   ├── services/
-│   │   ├── rag/
-│   │   └── workers/
-│   │
-│   ├── migrations/
-│   ├── tests/
-│   └── pyproject.toml
-│
-├── frontend/
-│
-├── infrastructure/
-│   ├── docker/
-│   └── monitoring/
-│
-├── docs/
-│   ├── architecture/
-│   └── assets/
-│
-├── scripts/
-├── .github/
-│   └── workflows/
-│
-├── .env.example
-├── .gitignore
-└── README.md
-```
-
-Some directories represent planned architectural boundaries and may not yet contain implemented modules.
-
-## 14 — Getting started
-
-### Requirements
-
-- Python 3.13
-- Git
-- macOS or another compatible Python environment
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/Er-Devanshu/openrag.git
-cd openrag
-```
-
-### 2. Create a virtual environment
-
-```bash
-python3.13 -m venv .venv
-source .venv/bin/activate
-```
-
-### 3. Configure environment variables
-
-```bash
-cp .env.example .env
-```
-
-The current root `.env.example` contains:
-
-```dotenv
-OPENRAG_APP_NAME=OpenRAG
-OPENRAG_APP_VERSION=0.1.0
-OPENRAG_ENVIRONMENT=development
-OPENRAG_DEBUG=true
-OPENRAG_API_V1_PREFIX=/api/v1
-OPENRAG_DATABASE_URL=sqlite:///./openrag.db
-```
-
-### 4. Install backend dependencies
-
-```bash
-cd backend
-python -m pip install --upgrade pip
-python -m pip install -e ".[dev]"
-```
-
-### 5. Run migrations
-
-```bash
-python -m alembic -c alembic.ini upgrade head
-```
-
-### 6. Start the API
-
-```bash
-python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
-```
-
-Available endpoints:
-
-- API root: http://127.0.0.1:8000
-- Health: http://127.0.0.1:8000/health
-- Interactive API documentation: http://127.0.0.1:8000/docs
-
-### 7. Run tests and quality checks
-
-From the `backend/` directory:
-
-```bash
-python -m pytest
-python -m ruff check .
-python -m ruff format --check .
-```
-
-## 15 — Current API
-
-All versioned endpoints use the `/api/v1` prefix.
-
-| Method | Endpoint | Purpose |
-|---|---|---|
-| `GET` | `/` | API welcome response |
-| `GET` | `/health` | Health check |
-| `POST` | `/api/v1/knowledge-bases` | Create a knowledge base |
-| `GET` | `/api/v1/knowledge-bases` | List knowledge bases |
-| `POST` | `/api/v1/knowledge-bases/{knowledge_base_id}/documents` | Upload a document |
-| `POST` | `/api/v1/knowledge-bases/{knowledge_base_id}/documents/{document_id}/ingest` | Extract document text |
-| `GET` | `/api/v1/knowledge-bases/{knowledge_base_id}/documents/{document_id}/text` | Retrieve extracted text |
-
-Future API groups will cover source connectors, chunks, retrieval, chat, model configuration, agent execution and evaluation.
-
-## 16 — Security and governance
-
-Security must be part of the architecture, not an afterthought.
-
-Planned controls include:
-
-- Authentication and role-based access control.
-- Knowledge-base and document ownership.
-- Source-level permissions.
-- Upload validation and resource limits.
-- Safe handling of untrusted documents and web content.
-- Prompt-injection-aware retrieval and tool execution.
-- Restricted agent tools and explicit permissions.
-- Sandboxed execution where code execution is required.
-- Secrets management.
-- Privacy-conscious logs and observability.
-- Source attribution and audit trails.
-
-Internet content and uploaded files must be treated as untrusted input. Instructions found inside a document or webpage must not automatically become instructions for an agent.
-
-## 17 — Engineering principles
-
-1. **Open-source first:** avoid mandatory proprietary model APIs and hosted AI infrastructure.
-2. **Evidence over fluency:** a convincing answer is not necessarily a correct answer.
-3. **Provenance by design:** preserve the origin and transformation history of information.
-4. **Trust is explicit:** source priority and source reliability are separate.
-5. **Specialization over unnecessary complexity:** use a specialist model or tool only when it improves a measurable task.
-6. **Evaluation before expansion:** every new retrieval strategy or agent should be tested.
-7. **Modularity over lock-in:** model providers, vector stores and orchestration boundaries should remain replaceable.
-8. **Incremental engineering:** implement, test, document and verify each milestone.
-9. **Honest status:** never describe planned features as implemented.
-
-## 18 — Contributing
-
-Issues, bug reports, architectural feedback and contributions are welcome.
-
-For substantial changes:
-
-1. Open an issue to discuss the proposed change.
-2. Keep changes focused and preserve service boundaries.
-3. Add or update tests.
-4. Run Pytest and Ruff.
-5. Update documentation when behavior or interfaces change.
-
-## 19 — License and project status
-
-OpenRAG is under active development.
-
-The current repository contains the backend foundation and initial document ingestion workflow. The expanded multimodal, multi-source, multi-agent architecture is being developed incrementally.
-
-**License: not yet selected.**
-
-Until a license is added to the repository, do not assume that the code is available for unrestricted reuse.
-
----
-
-<div align="center">
-
-### OpenRAG
-
-**Your knowledge. Connected. Evaluated. Actionable.**
-
-An open-source effort to build a modular, evidence-first knowledge intelligence platform.
-
-[Repository](https://github.com/Er-Devanshu/openrag) · [Issues](https://github.com/Er-Devanshu/openrag/issues)
-
-</div>
+A fluent
