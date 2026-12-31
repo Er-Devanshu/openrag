@@ -152,6 +152,30 @@ flowchart TB
 ```
 
 This represents the target architecture. Not all components are implemented.
+ 
+## Interactive 3D architecture explorer
+
+The repository also includes a desktop 3D explorer for inspecting the target architecture layer by layer. It is a local visualization tool, not a browser-embedded experience or a live view of running services.
+
+**Source:** [`project-visuals/live-3d/main.py`](project-visuals/live-3d/main.py) · **Architecture data:** [`live-architecture.json`](project-visuals/config/live-architecture.json) · **Run instructions:** [Project visuals guide](project-visuals/README.md#interactive-3d-explorer)
+
+The explorer reads layer and component definitions from JSON, renders the stack with Pygame and ModernGL, and supports camera movement, layer isolation, component inspection, and exploded/assembled views. Layer statuses describe the documented target architecture; they are not inferred from runtime telemetry.
+
+| Interaction | Control |
+|---|---|
+| Rotate the architecture | Click and drag |
+| Zoom | Mouse wheel |
+| Inspect a component | Click a component |
+| Explode / assemble layers | Space |
+| Isolate a layer | 1–8 |
+| Show all layers | 0 |
+| Toggle auto-rotation | A |
+| Reset camera | R |
+| Exit | Esc |
+
+The renderer requires a desktop environment with an OpenGL 3.3-capable context. GitHub's README renderer cannot execute the interactive OpenGL application, so the source and run instructions are provided rather than presenting a non-interactive image as a live demo.
+
+
 
 # The knowledge journey
 
@@ -768,7 +792,7 @@ python -m ruff format --check .
 
 # Project visuals
 
-OpenRAG maintains a separate visual-generation subsystem.
+OpenRAG keeps generated diagrams and interactive architecture tooling separate from application runtime code. See the [visuals guide](project-visuals/README.md) for generation, validation and desktop explorer instructions.
 
 Current assets:
 
