@@ -338,7 +338,7 @@ class OpenRAGRenderer:
         self.draw_text("OPENRAG  /  MASTER ARCHITECTURE",35,28,(224,216,255),self.title_font)
         self.draw_text("INTERACTIVE SYSTEM EXPLORER",37,62,(145,137,175),self.small_font)
         self.draw_text("SPACE  EXPLODE",37,self.height-74,(180,170,215),self.small_font)
-        self.draw_text("1-6  ISOLATE LAYER",37,self.height-53,(180,170,215),self.small_font)
+        self.draw_text("1-8  ISOLATE LAYER",37,self.height-53,(180,170,215),self.small_font)
         self.draw_text("0  SHOW ALL     A  AUTO ROTATE     R  RESET",37,self.height-32,(180,170,215),self.small_font)
         if self.isolated_layer is None:self.draw_text("ALL LAYERS",self.width-180,35,(160,155,180),self.small_font)
         else:self.draw_text(f"ISOLATED: {self.layers[self.isolated_layer]['name']}",self.width-330,35,(195,174,255),self.heading_font)
@@ -366,7 +366,7 @@ class OpenRAGRenderer:
                 elif event.key==pygame.K_r:self.camera_yaw,self.camera_pitch,self.camera_distance=math.radians(-28),math.radians(25),15.5
                 elif event.key==pygame.K_a:self.auto_rotate=not self.auto_rotate
                 elif event.key==pygame.K_0:self.isolated_layer=None
-                elif pygame.K_1<=event.key<=pygame.K_6:
+                elif pygame.K_1<=event.key<=pygame.K_9:
                     index=event.key-pygame.K_1
                     if index<len(self.layers):self.isolated_layer,self.selected_component=index,None
             elif event.type==pygame.MOUSEBUTTONDOWN:
@@ -396,7 +396,7 @@ class OpenRAGRenderer:
 
     def run(self):
         print("\nOPENRAG | INTERACTIVE 3D ARCHITECTURE\n---------------------------------------")
-        print("Mouse click : Inspect component\nMouse drag  : Rotate\nMouse wheel : Zoom\nSPACE       : Explode / assemble\n1-6         : Isolate architecture layer\n0           : Show all layers\nA           : Toggle auto rotation\nR           : Reset camera\nESC         : Exit\n---------------------------------------\n")
+        print("Mouse click : Inspect component\nMouse drag  : Rotate\nMouse wheel : Zoom\nSPACE       : Explode / assemble\n1-8         : Isolate architecture layer\n0           : Show all layers\nA           : Toggle auto rotation\nR           : Reset camera\nESC         : Exit\n---------------------------------------\n")
         try:
             while self.running:self.handle_events(); self.render(); self.clock.tick(FPS)
         finally:self.shutdown()
