@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="560" viewBox="0 0 1120 560" role="img" aria-labelledby="t d">
+<title id="t">OpenRAG — evidence-driven knowledge intelligence</title>
+<desc id="d">Editorial project cover showing OpenRAG's evidence-first approach: source systems connect through a knowledge layer to retrieval, reasoning, and independent evaluation.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101119"/><stop offset=".58" stop-color="#1C1A2A"/><stop offset="1" stop-color="#29213B"/></linearGradient>
+ <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#A78BFA"/><stop offset=".55" stop-color="#D8B4FE"/><stop offset="1" stop-color="#F0ABFC"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#9B7BDA" stop-opacity=".26"/><stop offset="1" stop-color="#9B7BDA" stop-opacity="0"/></radialGradient>
+ <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#FFFFFF" stroke-opacity=".045"/></pattern>
+ <filter id="soft"><feGaussianBlur stdDeviation="24"/></filter>
+</defs>
+<rect width="1120" height="560" fill="url(#bg)"/><rect width="1120" height="560" fill="url(#grid)"/>
+<circle cx="850" cy="260" r="260" fill="url(#halo)" filter="url(#soft)"/>
+<g font-family="Inter,Arial,sans-serif">
+ <text x="64" y="62" fill="#C4B5FD" font-size="11" font-weight="700" letter-spacing="3">OPEN-SOURCE-FIRST / SYSTEMS ENGINEERING</text>
+ <text x="60" y="190" fill="#FFFFFF" font-size="86" font-weight="800" letter-spacing="-4">OpenRAG</text>
+ <rect x="66" y="215" width="156" height="5" rx="2.5" fill="url(#accent)"/>
+ <text x="64" y="280" fill="#F5F3FF" font-size="27" font-weight="600">Knowledge intelligence,</text>
+ <text x="64" y="316" fill="#F5F3FF" font-size="27" font-weight="600">built around evidence.</text>
+ <text x="64" y="374" fill="#C7C2D2" font-size="15">A modular foundation for acquiring knowledge,</text>
+ <text x="64" y="398" fill="#C7C2D2" font-size="15">preserving provenance, retrieving evidence and</text>
+ <text x="64" y="422" fill="#C7C2D2" font-size="15">evaluating what can responsibly be answered.</text>
+ <path d="M64 472H540" stroke="#FFFFFF" stroke-opacity=".16"/>
+ <text x="64" y="502" fill="#B9B2C9" font-size="10" font-weight="700" letter-spacing="2">ENGINEERING PRINCIPLE</text>
+ <text x="64" y="530" fill="#E9D5FF" font-size="15" font-weight="600">Similarity finds candidates. Evidence earns trust.</text>
+ <g transform="translate(650 88)">
+  <circle cx="210" cy="194" r="165" fill="none" stroke="#C4B5FD" stroke-opacity=".13" stroke-width="1"/>
+  <circle cx="210" cy="194" r="126" fill="none" stroke="#C4B5FD" stroke-opacity=".2" stroke-width="1" stroke-dasharray="3 8"/>
+  <circle cx="210" cy="194" r="86" fill="#FFFFFF" fill-opacity=".045" stroke="#C4B5FD" stroke-opacity=".5"/>
+  <circle cx="210" cy="194" r="56" fill="#A78BFA" fill-opacity=".13" stroke="#D8B4FE" stroke-width="1.5"/>
+  <text x="210" y="188" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="700">EVIDENCE</text>
+  <text x="210" y="210" text-anchor="middle" fill="#D8B4FE" font-size="10" letter-spacing="1">CORE</text>
+  <g stroke="#BBA8F8" stroke-opacity=".7" stroke-width="1.4" fill="none">
+   <path d="M210 108V138M210 250V280M124 194H154M266 194H296M149 133L171 155M249 233L271 255M149 255L171 233M249 155L271 133"/>
+   <path d="M210 29V63M210 325V359M45 194H79M341 194H375" stroke-dasharray="3 5"/>
+  </g>
+  <g fill="#211D31" stroke="#C4B5FD" stroke-opacity=".75">
+   <rect x="135" y="0" width="150" height="40" rx="9"/><rect x="135" y="348" width="150" height="40" rx="9"/>
+   <rect x="0" y="174" width="100" height="40" rx="9"/><rect x="320" y="174" width="100" height="40" rx="9"/>
+  </g>
+  <g fill="#F5F3FF" font-size="11" font-weight="700" text-anchor="middle">
+   <text x="210" y="25">SOURCE SYSTEMS</text><text x="210" y="373">EVALUATION</text><text x="50" y="199">RETRIEVAL</text><text x="370" y="199">REASONING</text>
+  </g>
+  <g fill="#D8B4FE"><circle cx="210" cy="63" r="3"/><circle cx="210" cy="325" r="3"/><circle cx="100" cy="194" r="3"/><circle cx="320" cy="194" r="3"/></g>
+ </g>
+ <text x="650" y="526" fill="#9D96AD" font-size="10" letter-spacing="1.5">ACQUIRE  /  PRESERVE  /  RETRIEVE  /  VERIFY</text>
+</g></svg>
