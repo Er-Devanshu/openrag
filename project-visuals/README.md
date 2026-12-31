@@ -114,7 +114,21 @@ project-visuals/
 │   ├── roadmap.svg
 │   ├── knowledge-flow.svg
 │   ├── openrag-system-flow.gif
-│   └── openrag-rag-workflow.gif
+│   ├── openrag-rag-workflow.gif
+│   ├── hero-openrag.svg
+│   ├── hero-capabilities.svg
+│   ├── source-atlas.svg
+│   ├── ingestion-blueprint.svg
+│   ├── provenance-chain.svg
+│   ├── retrieval-landscape.svg
+│   ├── reranking-workbench.svg
+│   ├── specialist-teams.svg
+│   ├── evaluation-loop.svg
+│   ├── backend-blueprint.svg
+│   ├── technology-stack.svg
+│   ├── data-architecture.svg
+│   ├── multimodal-map.svg
+│   └── closing-openrag.svg
 ├── templates/
 │   └── theme.json
 ├── tests/
