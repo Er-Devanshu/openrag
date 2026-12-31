@@ -6,11 +6,7 @@ from hashlib import sha256
 
 @dataclass(frozen=True, slots=True)
 class ChunkingConfig:
-    """Character-based chunking settings.
-
-    Character limits provide a dependency-free baseline. Token-aware sizing can
-    be introduced behind this configuration once an embedding model is selected.
-    """
+    """Character-based chunking settings pending model-specific token sizing."""
 
     chunk_size: int = 1200
     chunk_overlap: int = 150
@@ -45,14 +41,11 @@ def _window_end(text: str, start: int, limit: int) -> int:
         return hard_end
 
     boundary = text.rfind(" ", start + limit // 2, hard_end)
-    if boundary <= start:
-        boundary = text.find(" ", hard_end)
-
     return boundary if boundary > start else hard_end
 
 
 def _chunk_page(text: str, config: ChunkingConfig) -> list[tuple[str, int, int]]:
-    """Return page-local chunks and their half-open character offsets."""
+    """Return page-local chunks and offsets in normalized page text."""
 
     normalized = " ".join(text.split())
     if not normalized:
@@ -63,11 +56,12 @@ def _chunk_page(text: str, config: ChunkingConfig) -> list[tuple[str, int, int]]
 
     while start < len(normalized):
         end = _window_end(normalized, start, config.chunk_size)
-        content = normalized[start:end].strip()
+        raw_content = normalized[start:end]
+        content = raw_content.strip()
 
         if content:
-            leading_trim = len(normalized[start:end]) - len(normalized[start:end].lstrip())
-            trailing_trim = len(normalized[start:end]) - len(normalized[start:end].rstrip())
+            leading_trim = len(raw_content) - len(raw_content.lstrip())
+            trailing_trim = len(raw_content) - len(raw_content.rstrip())
             chunks.append(
                 (
                     content,
@@ -126,8 +120,8 @@ def chunk_document(
                         "chunk_index": chunk_index,
                         "page_start": page_number,
                         "page_end": page_number,
-                        "char_start": char_start,
-                        "char_end": char_end,
+                        "normalized_char_start": char_start,
+                        "normalized_char_end": char_end,
                     },
                 )
             )

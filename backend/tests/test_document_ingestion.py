@@ -23,11 +23,11 @@ def test_extract_text_from_txt_file(tmp_path: Path) -> None:
 
 def test_extract_pages_from_txt_file(tmp_path: Path) -> None:
     file_path = tmp_path / "sample.txt"
-    file_path.write_text("First line.\\nSecond line.", encoding="utf-8")
+    file_path.write_text("First line.\nSecond line.", encoding="utf-8")
 
     pages = extract_pages_from_file(str(file_path), "text/plain")
 
-    assert pages == ["First line.\\nSecond line."]
+    assert pages == ["First line.\nSecond line."]
 
 
 def test_extract_pages_from_pdf_file(tmp_path: Path, monkeypatch) -> None:
@@ -57,5 +57,5 @@ def test_extract_pages_from_pdf_file(tmp_path: Path, monkeypatch) -> None:
 
     assert pages == ["Page one.", "Page two."]
     assert extract_text_from_file(str(file_path), "application/pdf") == (
-        "Page one.\\n\\nPage two."
+        "Page one.\n\nPage two."
     )
