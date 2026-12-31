@@ -1,1 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="520" viewBox="0 0 1120 520" role="img" aria-labelledby="t d"><title id="t">OpenRAG — Knowledge Intelligence Infrastructure</title><desc id="d">A visual introduction to OpenRAG: acquire information, preserve evidence, retrieve knowledge and evaluate answers.</desc><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#10111A"/><stop offset=".55" stop-color="#211B35"/><stop offset="1" stop-color="#3B2855"/></linearGradient><linearGradient id="glow" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#A78BFA"/><stop offset="1" stop-color="#F0ABFC"/></linearGradient><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#FFFFFF" stroke-opacity=".055"/></pattern><filter id="blur"><feGaussianBlur stdDeviation="36"/></filter></defs><rect width="1120" height="520" fill="url(#bg)"/><rect width="1120" height="520" fill="url(#grid)"/><circle cx="935" cy="82" r="150" fill="#8B5CF6" opacity=".19" filter="url(#blur)"/><circle cx="1010" cy="425" r="165" fill="#D946EF" opacity=".12" filter="url(#blur)"/><g font-family="Inter,Arial,sans-serif"><text x="72" y="64" fill="#C4B5FD" font-size="13" font-weight="700" letter-spacing="3">OPEN-SOURCE-FIRST / KNOWLEDGE SYSTEMS</text><text x="70" y="164" fill="#FFFFFF" font-size="68" font-weight="800" letter-spacing="-2">OpenRAG</text><rect x="72" y="188" width="120" height="5" rx="2.5" fill="url(#glow)"/><text x="72" y="246" fill="#F5F3FF" font-size="27" font-weight="600">Knowledge Intelligence Infrastructure</text><text x="72" y="293" fill="#C4C0D4" font-size="17">Beyond retrieval. Towards evidence-driven intelligence.</text><text x="72" y="350" fill="#B8B2CA" font-size="14">A modular system for heterogeneous knowledge, traceable evidence,</text><text x="72" y="374" fill="#B8B2CA" font-size="14">specialist execution and independently evaluated responses.</text><g transform="translate(72 428)"><rect width="150" height="38" rx="19" fill="#FFFFFF" fill-opacity=".08" stroke="#FFFFFF" stroke-opacity=".15"/><text x="75" y="24" fill="#F3EEFF" font-size="12" text-anchor="middle" font-weight="700">PYTHON 3.13</text><rect x="162" width="138" height="38" rx="19" fill="#FFFFFF" fill-opacity=".08" stroke="#FFFFFF" stroke-opacity=".15"/><text x="231" y="24" fill="#F3EEFF" font-size="12" text-anchor="middle" font-weight="700">FASTAPI</text><rect x="312" width="155" height="38" rx="19" fill="#FFFFFF" fill-opacity=".08" stroke="#FFFFFF" stroke-opacity=".15"/><text x="389" y="24" fill="#F3EEFF" font-size="12" text-anchor="middle" font-weight="700">SQLALCHEMY 2</text></g><g transform="translate(755 120)"><rect x="44" y="0" width="230" height="56" rx="12" fill="#FFFFFF" fill-opacity=".08" stroke="#C4B5FD" stroke-opacity=".55"/><text x="159" y="34" fill="#FFFFFF" font-size="14" font-weight="700" text-anchor="middle">SOURCE SYSTEMS</text><path d="M159 56V87" stroke="#BBA8F8" stroke-width="2"/><path d="M153 80L159 88L165 80" stroke="#BBA8F8" fill="none" stroke-width="2"/><rect x="44" y="90" width="230" height="56" rx="12" fill="#FFFFFF" fill-opacity=".08" stroke="#C4B5FD" stroke-opacity=".55"/><text x="159" y="124" fill="#FFFFFF" font-size="14" font-weight="700" text-anchor="middle">KNOWLEDGE LAYER</text><path d="M159 146V177" stroke="#BBA8F8" stroke-width="2"/><path d="M153 170L159 178L165 170" stroke="#BBA8F8" fill="none" stroke-width="2"/><rect x="44" y="180" width="230" height="56" rx="12" fill="#FFFFFF" fill-opacity=".08" stroke="#C4B5FD" stroke-opacity=".55"/><text x="159" y="214" fill="#FFFFFF" font-size="14" font-weight="700" text-anchor="middle">RETRIEVAL + REASONING</text><path d="M159 236V267" stroke="#BBA8F8" stroke-width="2"/><path d="M153 260L159 268L165 260" stroke="#BBA8F8" fill="none" stroke-width="2"/><rect x="44" y="270" width="230" height="56" rx="12" fill="#A78BFA" fill-opacity=".22" stroke="#D8B4FE"/><text x="159" y="304" fill="#FFFFFF" font-size="14" font-weight="700" text-anchor="middle">INDEPENDENT EVALUATION</text></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="560" viewBox="0 0 1120 560" role="img" aria-labelledby="t d">
+<title id="t">OpenRAG — evidence-driven knowledge intelligence</title>
+<desc id="d">Editorial project cover showing OpenRAG's evidence-first approach: source systems connect through a knowledge layer to retrieval, reasoning, and independent evaluation.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101119"/><stop offset=".58" stop-color="#1C1A2A"/><stop offset="1" stop-color="#29213B"/></linearGradient>
+ <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#A78BFA"/><stop offset=".55" stop-color="#D8B4FE"/><stop offset="1" stop-color="#F0ABFC"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#9B7BDA" stop-opacity=".26"/><stop offset="1" stop-color="#9B7BDA" stop-opacity="0"/></radialGradient>
+ <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#FFFFFF" stroke-opacity=".045"/></pattern>
+ <filter id="soft"><feGaussianBlur stdDeviation="24"/></filter>
+</defs>
+<rect width="1120" height="560" fill="url(#bg)"/><rect width="1120" height="560" fill="url(#grid)"/>
+<circle cx="850" cy="260" r="260" fill="url(#halo)" filter="url(#soft)"/>
+<g font-family="Inter,Arial,sans-serif">
+ <text x="64" y="62" fill="#C4B5FD" font-size="11" font-weight="700" letter-spacing="3">OPEN-SOURCE-FIRST / SYSTEMS ENGINEERING</text>
+ <text x="60" y="190" fill="#FFFFFF" font-size="86" font-weight="800" letter-spacing="-4">OpenRAG</text>
+ <rect x="66" y="215" width="156" height="5" rx="2.5" fill="url(#accent)"/>
+ <text x="64" y="280" fill="#F5F3FF" font-size="27" font-weight="600">Knowledge intelligence,</text>
+ <text x="64" y="316" fill="#F5F3FF" font-size="27" font-weight="600">built around evidence.</text>
+ <text x="64" y="374" fill="#C7C2D2" font-size="15">A modular foundation for acquiring knowledge,</text>
+ <text x="64" y="398" fill="#C7C2D2" font-size="15">preserving provenance, retrieving evidence and</text>
+ <text x="64" y="422" fill="#C7C2D2" font-size="15">evaluating what can responsibly be answered.</text>
+ <path d="M64 472H540" stroke="#FFFFFF" stroke-opacity=".16"/>
+ <text x="64" y="502" fill="#B9B2C9" font-size="10" font-weight="700" letter-spacing="2">ENGINEERING PRINCIPLE</text>
+ <text x="64" y="530" fill="#E9D5FF" font-size="15" font-weight="600">Similarity finds candidates. Evidence earns trust.</text>
+ <g transform="translate(650 88)">
+  <circle cx="210" cy="194" r="165" fill="none" stroke="#C4B5FD" stroke-opacity=".13" stroke-width="1"/>
+  <circle cx="210" cy="194" r="126" fill="none" stroke="#C4B5FD" stroke-opacity=".2" stroke-width="1" stroke-dasharray="3 8"/>
+  <circle cx="210" cy="194" r="86" fill="#FFFFFF" fill-opacity=".045" stroke="#C4B5FD" stroke-opacity=".5"/>
+  <circle cx="210" cy="194" r="56" fill="#A78BFA" fill-opacity=".13" stroke="#D8B4FE" stroke-width="1.5"/>
+  <text x="210" y="188" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="700">EVIDENCE</text>
+  <text x="210" y="210" text-anchor="middle" fill="#D8B4FE" font-size="10" letter-spacing="1">CORE</text>
+  <g stroke="#BBA8F8" stroke-opacity=".7" stroke-width="1.4" fill="none">
+   <path d="M210 108V138M210 250V280M124 194H154M266 194H296M149 133L171 155M249 233L271 255M149 255L171 233M249 155L271 133"/>
+   <path d="M210 29V63M210 325V359M45 194H79M341 194H375" stroke-dasharray="3 5"/>
+  </g>
+  <g fill="#211D31" stroke="#C4B5FD" stroke-opacity=".75">
+   <rect x="135" y="0" width="150" height="40" rx="9"/><rect x="135" y="348" width="150" height="40" rx="9"/>
+   <rect x="0" y="174" width="100" height="40" rx="9"/><rect x="320" y="174" width="100" height="40" rx="9"/>
+  </g>
+  <g fill="#F5F3FF" font-size="11" font-weight="700" text-anchor="middle">
+   <text x="210" y="25">SOURCE SYSTEMS</text><text x="210" y="373">EVALUATION</text><text x="50" y="199">RETRIEVAL</text><text x="370" y="199">REASONING</text>
+  </g>
+  <g fill="#D8B4FE"><circle cx="210" cy="63" r="3"/><circle cx="210" cy="325" r="3"/><circle cx="100" cy="194" r="3"/><circle cx="320" cy="194" r="3"/></g>
+ </g>
+ <text x="650" y="526" fill="#9D96AD" font-size="10" letter-spacing="1.5">ACQUIRE  /  PRESERVE  /  RETRIEVE  /  VERIFY</text>
+</g></svg>
