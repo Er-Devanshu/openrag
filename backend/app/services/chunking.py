@@ -105,7 +105,7 @@ def chunk_document(
         for content, char_start, char_end in _chunk_page(page_text, settings):
             chunk_index = len(chunks)
             digest = sha256(
-                f"{document_id}:{chunk_index}:{content}".encode("utf-8")
+                f"{document_id}:{chunk_index}:{content}".encode()
             ).hexdigest()[:32]
             chunks.append(
                 DocumentChunk(
