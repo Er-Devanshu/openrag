@@ -75,8 +75,8 @@ def _chunk_page(text: str, config: ChunkingConfig) -> list[tuple[str, int, int]]
 
         next_start = max(start + 1, end - config.chunk_overlap)
         if next_start < len(normalized) and normalized[next_start] != " ":
-            whitespace = normalized.find(" ", next_start, end)
-            if whitespace != -1:
+            whitespace = normalized.rfind(" ", start, next_start)
+            if whitespace > start:
                 next_start = whitespace + 1
         start = next_start
 
