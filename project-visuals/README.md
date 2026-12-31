@@ -128,7 +128,7 @@ project-visuals/
 2. Keep diagram content configuration-driven and generated SVGs deterministic.
 3. Keep architecture statuses evidence-based and explicitly maintained.
 4. Treat the 3D scene as an explanatory model, not a source of runtime truth.
-5. Keep generated assets and their configuration in the same change.
+5. Keep generated assets and their configuration in the same change; review curated editorial SVGs directly when they are updated.
 6. Validate generator output with `--check` and run the generator tests after changes.
 
 The SVG generator uses the Python standard library. The 3D explorer has separate third-party graphics dependencies; installing them is only necessary when running the desktop explorer.
