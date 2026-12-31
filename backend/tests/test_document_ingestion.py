@@ -56,6 +56,4 @@ def test_extract_pages_from_pdf_file(tmp_path: Path, monkeypatch) -> None:
     pages = extract_pages_from_file(str(file_path), "application/pdf")
 
     assert pages == ["Page one.", "Page two."]
-    assert extract_text_from_file(str(file_path), "application/pdf") == (
-        "Page one.\n\nPage two."
-    )
+    assert extract_text_from_file(str(file_path), "application/pdf") == ("Page one.\n\nPage two.")
