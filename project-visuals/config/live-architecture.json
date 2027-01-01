@@ -1,298 +1,90 @@
 {
-  "schema_version": "1.0",
-  "project": {
-    "name": "OpenRAG",
-    "tagline": "Open-source knowledge intelligence"
-  },
+  "project": "OpenRAG",
+  "title": "OPENRAG / MASTER ARCHITECTURE",
+  "subtitle": "A modular retrieval and knowledge intelligence system",
   "layers": [
     {
       "id": "experience",
-      "number": "01",
-      "name": "Experience layer",
-      "description": "User applications and interaction",
-      "status": "planned",
-      "color": [
-        0.57,
-        0.48,
-        0.82
-      ],
-      "z": 3.5,
+      "name": "EXPERIENCE",
+      "z": 4.2,
+      "color": [0.55, 0.44, 0.98],
+      "status": "in_progress",
       "components": [
-        {
-          "name": "Web application",
-          "description": "Web application — User applications and interaction.",
-          "status": "planned"
-        },
-        {
-          "name": "Knowledge workspace",
-          "description": "Knowledge workspace — User applications and interaction.",
-          "status": "planned"
-        },
-        {
-          "name": "Chat and research interface",
-          "description": "Chat and research interface — User applications and interaction.",
-          "status": "planned"
-        }
+        {"name": "Chat & Research", "status": "planned", "description": "User-facing research and conversational interface"},
+        {"name": "Knowledge Workspace", "status": "planned", "description": "Knowledge-base management and exploration"},
+        {"name": "Developer Experience", "status": "in_progress", "description": "API documentation, integration workflows and developer tooling"}
       ]
     },
     {
-      "id": "api",
-      "number": "02",
-      "name": "API and access",
-      "description": "Application entry points and access control",
+      "id": "api_access",
+      "name": "API & ACCESS",
+      "z": 2.8,
+      "color": [0.62, 0.48, 0.96],
       "status": "implemented",
-      "color": [
-        0.46,
-        0.6,
-        0.88
-      ],
-      "z": 2.5,
       "components": [
-        {
-          "name": "FastAPI application",
-          "description": "FastAPI application — Application entry points and access control.",
-          "status": "implemented"
-        },
-        {
-          "name": "Versioned REST API",
-          "description": "Versioned REST API — Application entry points and access control.",
-          "status": "implemented"
-        },
-        {
-          "name": "Health endpoint",
-          "description": "Health endpoint — Application entry points and access control.",
-          "status": "implemented"
-        }
-      ]
-    },
-    {
-      "id": "persistence",
-      "number": "03",
-      "name": "Persistence layer",
-      "description": "Application data and source storage",
-      "status": "implemented",
-      "color": [
-        0.36,
-        0.72,
-        0.78
-      ],
-      "z": 1.5,
-      "components": [
-        {
-          "name": "SQLAlchemy models",
-          "description": "SQLAlchemy models — Application data and source storage.",
-          "status": "implemented"
-        },
-        {
-          "name": "Alembic migrations",
-          "description": "Alembic migrations — Application data and source storage.",
-          "status": "implemented"
-        },
-        {
-          "name": "SQLite development database",
-          "description": "SQLite development database — Application data and source storage.",
-          "status": "implemented"
-        },
-        {
-          "name": "Local document storage",
-          "description": "Local document storage — Application data and source storage.",
-          "status": "implemented"
-        }
+        {"name": "FastAPI", "status": "implemented", "description": "Versioned REST API and application entry point"},
+        {"name": "Knowledge Base API", "status": "implemented", "description": "Knowledge-base and document lifecycle endpoints"},
+        {"name": "Search API", "status": "implemented", "description": "Semantic search endpoint with ranked chunk results"}
       ]
     },
     {
       "id": "ingestion",
-      "number": "04",
-      "name": "Source ingestion",
-      "description": "Connect and extract source material",
+      "name": "INGESTION",
+      "z": 1.4,
+      "color": [0.65, 0.53, 0.96],
       "status": "implemented",
-      "color": [
-        0.36,
-        0.72,
-        0.58
-      ],
-      "z": 0.5,
       "components": [
-        {
-          "name": "PDF and TXT uploads",
-          "description": "PDF and TXT uploads — Connect and extract source material.",
-          "status": "implemented"
-        },
-        {
-          "name": "Document validation",
-          "description": "Document validation — Connect and extract source material.",
-          "status": "implemented"
-        },
-        {
-          "name": "Text extraction",
-          "description": "Text extraction — Connect and extract source material.",
-          "status": "implemented"
-        },
-        {
-          "name": "Ingestion status tracking",
-          "description": "Ingestion status tracking — Connect and extract source material.",
-          "status": "implemented"
-        }
+        {"name": "Document Upload", "status": "implemented", "description": "Upload supported documents into a knowledge base"},
+        {"name": "Validation", "status": "implemented", "description": "File type, size and content validation"},
+        {"name": "Text Extraction", "status": "implemented", "description": "Text extraction from supported PDF documents"}
+      ]
+    },
+    {
+      "id": "persistence",
+      "name": "PERSISTENCE",
+      "z": 0.0,
+      "color": [0.48, 0.46, 0.88],
+      "status": "implemented",
+      "components": [
+        {"name": "SQLAlchemy Models", "status": "implemented", "description": "Relational persistence models for knowledge bases and documents"},
+        {"name": "Alembic Migrations", "status": "implemented", "description": "Versioned database schema migrations"},
+        {"name": "Chunk & Vector Storage", "status": "implemented", "description": "Persisted document chunks and JSON-encoded embedding vectors"}
       ]
     },
     {
       "id": "knowledge",
-      "number": "05",
-      "name": "Knowledge processing",
-      "description": "Prepare evidence for retrieval",
-      "status": "planned",
-      "color": [
-        0.76,
-        0.6,
-        0.38
-      ],
-      "z": -0.5,
+      "name": "KNOWLEDGE PROCESSING",
+      "z": -1.4,
+      "color": [0.43, 0.43, 0.82],
+      "status": "implemented",
       "components": [
-        {
-          "name": "Intelligent chunking",
-          "description": "Intelligent chunking — Prepare evidence for retrieval.",
-          "status": "planned"
-        },
-        {
-          "name": "Metadata enrichment",
-          "description": "Metadata enrichment — Prepare evidence for retrieval.",
-          "status": "planned"
-        },
-        {
-          "name": "Embeddings",
-          "description": "Embeddings — Prepare evidence for retrieval.",
-          "status": "planned"
-        },
-        {
-          "name": "Knowledge graph",
-          "description": "Knowledge graph — Prepare evidence for retrieval.",
-          "status": "planned"
-        },
-        {
-          "name": "Open Knowledge Format",
-          "description": "Open Knowledge Format — Prepare evidence for retrieval.",
-          "status": "planned"
-        }
+        {"name": "Page-Aware Chunking", "status": "implemented", "description": "Split extracted document text into persisted chunks with page provenance"},
+        {"name": "Local Embeddings", "status": "implemented", "description": "Generate normalized embeddings locally using BAAI bge-small-en-v1.5"},
+        {"name": "Embedding Provider", "status": "implemented", "description": "Configurable local embedding provider with batch processing and device selection"}
       ]
     },
     {
       "id": "retrieval",
-      "number": "06",
-      "name": "Retrieval intelligence",
-      "description": "Find and rank relevant evidence",
-      "status": "planned",
-      "color": [
-        0.74,
-        0.46,
-        0.66
-      ],
-      "z": -1.5,
+      "name": "RETRIEVAL INTELLIGENCE",
+      "z": -2.8,
+      "color": [0.38, 0.49, 0.76],
+      "status": "in_progress",
       "components": [
-        {
-          "name": "Vector retrieval",
-          "description": "Vector retrieval — Find and rank relevant evidence.",
-          "status": "planned"
-        },
-        {
-          "name": "Lexical retrieval",
-          "description": "Lexical retrieval — Find and rank relevant evidence.",
-          "status": "planned"
-        },
-        {
-          "name": "Hybrid search",
-          "description": "Hybrid search — Find and rank relevant evidence.",
-          "status": "planned"
-        },
-        {
-          "name": "Reranking",
-          "description": "Reranking — Find and rank relevant evidence.",
-          "status": "planned"
-        },
-        {
-          "name": "GraphRAG",
-          "description": "GraphRAG — Find and rank relevant evidence.",
-          "status": "planned"
-        }
+        {"name": "Semantic Search", "status": "implemented", "description": "Cosine-similarity retrieval over persisted document embeddings"},
+        {"name": "Chunk Provenance", "status": "implemented", "description": "Return source document and page metadata with ranked results"},
+        {"name": "Hybrid & Reranking", "status": "planned", "description": "Future lexical-semantic fusion and relevance reranking"}
       ]
     },
     {
       "id": "orchestration",
-      "number": "07",
-      "name": "Model and agent orchestration",
-      "description": "Coordinate specialist intelligence",
+      "name": "MODEL ORCHESTRATION",
+      "z": -4.2,
+      "color": [0.73, 0.46, 0.48],
       "status": "planned",
-      "color": [
-        0.52,
-        0.62,
-        0.82
-      ],
-      "z": -2.5,
       "components": [
-        {
-          "name": "Open-weight model registry",
-          "description": "Open-weight model registry — Coordinate specialist intelligence.",
-          "status": "planned"
-        },
-        {
-          "name": "Task-based model routing",
-          "description": "Task-based model routing — Coordinate specialist intelligence.",
-          "status": "planned"
-        },
-        {
-          "name": "LangChain integrations",
-          "description": "LangChain integrations — Coordinate specialist intelligence.",
-          "status": "planned"
-        },
-        {
-          "name": "LangGraph workflows",
-          "description": "LangGraph workflows — Coordinate specialist intelligence.",
-          "status": "planned"
-        },
-        {
-          "name": "Specialist agents",
-          "description": "Specialist agents — Coordinate specialist intelligence.",
-          "status": "planned"
-        }
-      ]
-    },
-    {
-      "id": "evaluation",
-      "number": "08",
-      "name": "Independent evaluation",
-      "description": "Validate evidence and generated results",
-      "status": "planned",
-      "color": [
-        0.72,
-        0.56,
-        0.84
-      ],
-      "z": -3.5,
-      "components": [
-        {
-          "name": "Retrieval evaluation",
-          "description": "Retrieval evaluation — Validate evidence and generated results.",
-          "status": "planned"
-        },
-        {
-          "name": "Grounding and citation checks",
-          "description": "Grounding and citation checks — Validate evidence and generated results.",
-          "status": "planned"
-        },
-        {
-          "name": "Hallucination detection",
-          "description": "Hallucination detection — Validate evidence and generated results.",
-          "status": "planned"
-        },
-        {
-          "name": "Quality scoring",
-          "description": "Quality scoring — Validate evidence and generated results.",
-          "status": "planned"
-        },
-        {
-          "name": "Retry and abstention policies",
-          "description": "Retry and abstention policies — Validate evidence and generated results.",
-          "status": "planned"
-        }
+        {"name": "Local LLM Runtime", "status": "planned", "description": "Connect an open-source locally hosted language model"},
+        {"name": "Grounded Generation", "status": "planned", "description": "Generate answers using retrieved context and source citations"},
+        {"name": "Evaluation & Abstention", "status": "planned", "description": "Evaluate evidence grounding and abstain when context is insufficient"}
       ]
     }
   ]

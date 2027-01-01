@@ -84,9 +84,7 @@ def test_embeddings_are_generated_in_batches_and_persisted(
         batch_size=2,
     )
 
-    rows = db.scalars(
-        select(StoredChunkEmbedding).order_by(StoredChunkEmbedding.chunk_id)
-    ).all()
+    rows = db.scalars(select(StoredChunkEmbedding).order_by(StoredChunkEmbedding.chunk_id)).all()
     assert count == 3
     assert provider.batch_sizes == [2, 1]
     assert len(rows) == 3
