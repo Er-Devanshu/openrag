@@ -1,4 +1,4 @@
-"Grounded RAG answer generation and citation reference validation."
+"""Grounded RAG answer generation and citation reference validation."""
 
 import re
 from dataclasses import dataclass
@@ -6,8 +6,8 @@ from dataclasses import dataclass
 from app.services.generation.base import GenerationProvider
 from app.services.retrieval_service import RetrievalMatch
 
-_CITATION_PATTERN = re.compile(r"\[(S\d+)\]")
-_MAX_CONTEXT_CHARACTERS = 18_000
+_CITATION_PATTERN = re.compile(r"\\[(S\\d+)\\]")
+_DEFAULT_MAX_CONTEXT_CHARACTERS = 18_000
 _MAX_CHUNK_CHARACTERS = 5_000
 _MAX_EXCERPT_CHARACTERS = 700
 
@@ -32,8 +32,15 @@ class GeneratedAnswer:
     citations: list[dict[str, object]]
 
 
-def _build_context(matches: list[RetrievalMatch]) -> tuple[str, dict[str, RetrievalMatch]]:
+def _build_context(
+    matches: list[RetrievalMatch],
+    *,
+    max_context_characters: int = _DEFAULT_MAX_CONTEXT_CHARACTERS,
+) -> tuple[str, dict[str, RetrievalMatch]]:
     """Build a bounded context and stable source-ID lookup."""
+    if max_context_characters < 1:
+        raise ValueError("max_context_characters must be greater than zero.")
+
     sections: list[str] = []
     included: dict[str, RetrievalMatch] = {}
     used_characters = 0
@@ -41,29 +48,25 @@ def _build_context(matches: list[RetrievalMatch]) -> tuple[str, dict[str, Retrie
     for index, match in enumerate(matches, start=1):
         source_id = f"S{index}"
         excerpt = match.content[:_MAX_CHUNK_CHARACTERS]
-        section = (
+        header = (
             f"[{source_id}]\n"
             f"Document: {match.filename}\n"
             f"Pages: {match.page_start}-{match.page_end}\n"
-            f"Excerpt:\n{excerpt}"
+            "Excerpt:\n"
         )
-        remaining = _MAX_CONTEXT_CHARACTERS - used_characters
-        if remaining <= 0:
+        remaining = max_context_characters - used_characters
+        available_excerpt = min(len(excerpt), remaining - len(header))
+        if available_excerpt <= 0:
             break
-        if len(section) > remaining:
-            available_excerpt = max(0, remaining - len(section) + len(excerpt))
-            excerpt = excerpt[:available_excerpt]
-            section = (
-                f"[{source_id}]\n"
-                f"Document: {match.filename}\n"
-                f"Pages: {match.page_start}-{match.page_end}\n"
-                f"Excerpt:\n{excerpt}"
-            )
-        if not excerpt.strip():
-            continue
+
+        excerpt = excerpt[:available_excerpt]
+        section = header + excerpt
         sections.append(section)
         included[source_id] = match
         used_characters += len(section) + 2
+
+        if used_characters >= max_context_characters:
+            break
 
     return "\n\n".join(sections), included
 
@@ -73,11 +76,13 @@ def generate_grounded_answer(
     question: str,
     matches: list[RetrievalMatch],
     provider: GenerationProvider,
+    max_context_characters: int = _DEFAULT_MAX_CONTEXT_CHARACTERS,
 ) -> GeneratedAnswer:
-    """Generate an answer from retrieved evidence and validate citation IDs."""
+    """Generate an answer from retrieved evidence and fail closed on bad citations."""
     normalized_question = question.strip()
     if not normalized_question:
         raise ValueError("Question cannot be empty.")
+
     if not matches:
         return GeneratedAnswer(
             answer="The documents do not contain enough information to answer this question.",
@@ -85,7 +90,10 @@ def generate_grounded_answer(
             citations=[],
         )
 
-    context, source_lookup = _build_context(matches)
+    context, source_lookup = _build_context(
+        matches,
+        max_context_characters=max_context_characters,
+    )
     if not source_lookup:
         return GeneratedAnswer(
             answer="The documents do not contain enough information to answer this question.",
@@ -100,23 +108,18 @@ def generate_grounded_answer(
     )
     answer = provider.generate(system_prompt=SYSTEM_PROMPT, user_prompt=user_prompt)
     referenced_ids = list(dict.fromkeys(_CITATION_PATTERN.findall(answer)))
-    valid_ids = [source_id for source_id in referenced_ids if source_id in source_lookup]
+    invalid_ids = [source_id for source_id in referenced_ids if source_id not in source_lookup]
 
-    if not valid_ids:
+    # A response containing even one fabricated source reference is not safe to return.
+    if not referenced_ids or invalid_ids:
         return GeneratedAnswer(
             answer="Insufficient evidence in the available documents to answer this question.",
             status="insufficient_context",
             citations=[],
         )
 
-    valid_tokens = {f"[{source_id}]" for source_id in valid_ids}
-    answer = _CITATION_PATTERN.sub(
-        lambda match: match.group(0) if match.group(0) in valid_tokens else "",
-        answer,
-    ).strip()
-
     citations = []
-    for source_id in valid_ids:
+    for source_id in referenced_ids:
         match = source_lookup[source_id]
         citations.append(
             {
@@ -131,4 +134,4 @@ def generate_grounded_answer(
             }
         )
 
-    return GeneratedAnswer(answer=answer, status="answered", citations=citations)
+    return GeneratedAnswer(answer=answer.strip(), status="answered", citations=citations)
