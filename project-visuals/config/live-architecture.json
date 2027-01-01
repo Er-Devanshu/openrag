@@ -6,145 +6,85 @@
     {
       "id": "experience",
       "name": "EXPERIENCE",
-      "z": 3.0,
+      "z": 4.2,
       "color": [0.55, 0.44, 0.98],
       "status": "in_progress",
       "components": [
-        {
-          "name": "Chat & Research",
-          "status": "planned",
-          "description": "User-facing research and conversational interface"
-        },
-        {
-          "name": "Knowledge Workspace",
-          "status": "planned",
-          "description": "Knowledge-base management and exploration"
-        },
-        {
-          "name": "API Gateway",
-          "status": "implemented",
-          "description": "FastAPI application and versioned API endpoints"
-        }
+        {"name": "Chat & Research", "status": "planned", "description": "User-facing research and conversational interface"},
+        {"name": "Knowledge Workspace", "status": "planned", "description": "Knowledge-base management and exploration"},
+        {"name": "Developer Experience", "status": "in_progress", "description": "API documentation, integration workflows and developer tooling"}
+      ]
+    },
+    {
+      "id": "api_access",
+      "name": "API & ACCESS",
+      "z": 2.8,
+      "color": [0.62, 0.48, 0.96],
+      "status": "implemented",
+      "components": [
+        {"name": "FastAPI", "status": "implemented", "description": "Versioned REST API and application entry point"},
+        {"name": "Knowledge Base API", "status": "implemented", "description": "Knowledge-base and document lifecycle endpoints"},
+        {"name": "Search API", "status": "implemented", "description": "Semantic search endpoint with ranked chunk results"}
       ]
     },
     {
       "id": "ingestion",
       "name": "INGESTION",
-      "z": 1.8,
+      "z": 1.4,
       "color": [0.65, 0.53, 0.96],
-      "status": "in_progress",
+      "status": "implemented",
       "components": [
-        {
-          "name": "Connectors",
-          "status": "in_progress",
-          "description": "Source connection and document upload"
-        },
-        {
-          "name": "Validation",
-          "status": "implemented",
-          "description": "File type, size and content validation"
-        },
-        {
-          "name": "Extraction",
-          "status": "implemented",
-          "description": "Text extraction from supported documents"
-        }
+        {"name": "Document Upload", "status": "implemented", "description": "Upload supported documents into a knowledge base"},
+        {"name": "Validation", "status": "implemented", "description": "File type, size and content validation"},
+        {"name": "Text Extraction", "status": "implemented", "description": "Text extraction from supported PDF documents"}
+      ]
+    },
+    {
+      "id": "persistence",
+      "name": "PERSISTENCE",
+      "z": 0.0,
+      "color": [0.48, 0.46, 0.88],
+      "status": "implemented",
+      "components": [
+        {"name": "SQLAlchemy Models", "status": "implemented", "description": "Relational persistence models for knowledge bases and documents"},
+        {"name": "Alembic Migrations", "status": "implemented", "description": "Versioned database schema migrations"},
+        {"name": "Chunk & Vector Storage", "status": "implemented", "description": "Persisted document chunks and JSON-encoded embedding vectors"}
       ]
     },
     {
       "id": "knowledge",
-      "name": "KNOWLEDGE",
-      "z": 0.6,
-      "color": [0.46, 0.39, 0.83],
-      "status": "planned",
+      "name": "KNOWLEDGE PROCESSING",
+      "z": -1.4,
+      "color": [0.43, 0.43, 0.82],
+      "status": "implemented",
       "components": [
-        {
-          "name": "Parsing",
-          "status": "planned",
-          "description": "Document structure and content interpretation"
-        },
-        {
-          "name": "Chunking",
-          "status": "planned",
-          "description": "Segmentation into retrieval-ready knowledge units"
-        },
-        {
-          "name": "Embeddings",
-          "status": "planned",
-          "description": "Semantic vector representation"
-        }
+        {"name": "Page-Aware Chunking", "status": "implemented", "description": "Split extracted document text into persisted chunks with page provenance"},
+        {"name": "Local Embeddings", "status": "implemented", "description": "Generate normalized embeddings locally using BAAI bge-small-en-v1.5"},
+        {"name": "Embedding Provider", "status": "implemented", "description": "Configurable local embedding provider with batch processing and device selection"}
       ]
     },
     {
       "id": "retrieval",
-      "name": "RETRIEVAL",
-      "z": -0.6,
+      "name": "RETRIEVAL INTELLIGENCE",
+      "z": -2.8,
       "color": [0.38, 0.49, 0.76],
-      "status": "planned",
+      "status": "in_progress",
       "components": [
-        {
-          "name": "Vector Search",
-          "status": "planned",
-          "description": "Semantic similarity retrieval"
-        },
-        {
-          "name": "Hybrid Search",
-          "status": "planned",
-          "description": "Combination of lexical and semantic retrieval"
-        },
-        {
-          "name": "Reranking",
-          "status": "planned",
-          "description": "Relevance-based candidate refinement"
-        }
+        {"name": "Semantic Search", "status": "implemented", "description": "Cosine-similarity retrieval over persisted document embeddings"},
+        {"name": "Chunk Provenance", "status": "implemented", "description": "Return source document and page metadata with ranked results"},
+        {"name": "Hybrid & Reranking", "status": "planned", "description": "Future lexical-semantic fusion and relevance reranking"}
       ]
     },
     {
       "id": "orchestration",
-      "name": "ORCHESTRATION",
-      "z": -1.8,
-      "color": [0.73, 0.46, 0.38],
+      "name": "MODEL ORCHESTRATION",
+      "z": -4.2,
+      "color": [0.73, 0.46, 0.48],
       "status": "planned",
       "components": [
-        {
-          "name": "Model Router",
-          "status": "planned",
-          "description": "Task-aware model selection"
-        },
-        {
-          "name": "Agent Graph",
-          "status": "planned",
-          "description": "Coordinated workflow execution"
-        },
-        {
-          "name": "Specialist Agents",
-          "status": "planned",
-          "description": "Dedicated research, retrieval and analysis agents"
-        }
-      ]
-    },
-    {
-      "id": "evaluation",
-      "name": "EVALUATION",
-      "z": -3.0,
-      "color": [0.91, 0.51, 0.34],
-      "status": "planned",
-      "components": [
-        {
-          "name": "Evidence Check",
-          "status": "planned",
-          "description": "Evidence sufficiency and source verification"
-        },
-        {
-          "name": "Grounding",
-          "status": "planned",
-          "description": "Answer-to-evidence consistency checks"
-        },
-        {
-          "name": "Abstention",
-          "status": "planned",
-          "description": "Refusal to answer when evidence is insufficient"
-        }
+        {"name": "Local LLM Runtime", "status": "planned", "description": "Connect an open-source locally hosted language model"},
+        {"name": "Grounded Generation", "status": "planned", "description": "Generate answers using retrieved context and source citations"},
+        {"name": "Evaluation & Abstention", "status": "planned", "description": "Evaluate evidence grounding and abstain when context is insufficient"}
       ]
     }
   ]
