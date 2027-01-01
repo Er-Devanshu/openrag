@@ -104,7 +104,7 @@ def generate_grounded_answer(
 
     if not valid_ids:
         return GeneratedAnswer(
-            answer="The documents do not provide enough verifiable evidence to answer this question.",
+            answer="Insufficient evidence in the available documents to answer this question.",
             status="insufficient_context",
             citations=[],
         )
