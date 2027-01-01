@@ -106,7 +106,10 @@ def test_generation_context_respects_configured_character_limit() -> None:
         max_context_characters=80,
     )
 
-    assert len(provider.user_prompt.split("Retrieved source excerpts:\n", 1)[1]) < 100
+    context = provider.user_prompt.split("Retrieved source excerpts:\n", 1)[1].split(
+        "\n\nWrite an evidence-grounded answer", 1
+    )[0]
+    assert len(context) <= 80
 
 
 def test_generation_rejects_non_positive_context_limit() -> None:
