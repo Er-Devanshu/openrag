@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 from app.core.config import get_settings
 from app.db.session import get_db
 from app.models.knowledge_base import KnowledgeBase
-from app.schemas.generation import AnswerCitation, AnswerRequest, AnswerResponse
+from app.schemas.generation import AnswerRequest, AnswerResponse
 from app.services.embeddings.local import get_local_embedding_provider
 from app.services.generation.huggingface import get_configured_generation_provider
 from app.services.generation_service import generate_grounded_answer
@@ -45,6 +45,21 @@ def ask_knowledge_base_endpoint(
             db=db,
             top_k=payload.top_k,
         )
+
+        if not matches:
+            return AnswerResponse(
+                knowledge_base_id=knowledge_base_id,
+                question=payload.question,
+                answer=(
+                    "The available documents do not contain enough information "
+                    "to answer this question."
+                ),
+                status="insufficient_context",
+                model_name=settings.generation_model_name,
+                retrieval_model_name=embedding_provider.model_name,
+                citations=[],
+            )
+
         generation_provider = get_configured_generation_provider()
         generated = generate_grounded_answer(
             question=payload.question,
@@ -66,5 +81,5 @@ def ask_knowledge_base_endpoint(
         status=generated.status,
         model_name=generation_provider.model_name,
         retrieval_model_name=embedding_provider.model_name,
-        citations=[AnswerCitation(**citation) for citation in generated.citations],
+        citations=generated.citations,
     )
