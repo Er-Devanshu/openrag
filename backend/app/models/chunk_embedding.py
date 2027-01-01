@@ -10,9 +10,7 @@ class StoredChunkEmbedding(Base):
     """Persisted dense embedding and the model configuration that produced it."""
 
     __tablename__ = "chunk_embeddings"
-    __table_args__ = (
-        UniqueConstraint("chunk_id", name="uq_chunk_embeddings_chunk_id"),
-    )
+    __table_args__ = (UniqueConstraint("chunk_id", name="uq_chunk_embeddings_chunk_id"),)
 
     id: Mapped[str] = mapped_column(String(32), primary_key=True)
     chunk_id: Mapped[str] = mapped_column(

@@ -2,81 +2,81 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1050" viewBox="0 0 1120 1050" role="img" aria-labelledby="diagram-title diagram-description">
 <title id="diagram-title">OpenRAG architecture overview</title>
 <desc id="diagram-description">Layered overview of the OpenRAG platform architecture and its implementation status.</desc>
-<g font-family="Inter, Helvetica, Arial, sans-serif" fill="#20211F">
-<rect x="0" y="0" width="1120" height="1050" rx="0" fill="#F7F7F5" stroke="none" stroke-width="1"/>
-<text x="48" y="43" fill="#7764A8" font-size="10" font-weight="700" text-anchor="start">01 / SYSTEM DESIGN</text>
-<text x="48" y="86" fill="#20211F" font-size="34" font-weight="700" text-anchor="start">OpenRAG architecture</text>
-<text x="48" y="113" fill="#777973" font-size="14" font-weight="400" text-anchor="start">A modular architecture for evidence-grounded knowledge intelligence.</text>
-<rect x="48" y="150" width="1024" height="91" rx="12" fill="#FFFFFF" stroke="#DEDFDA" stroke-width="1"/>
-<text x="72" y="178" fill="#7764A8" font-size="11" font-weight="700" text-anchor="start">01</text>
+<g font-family="Inter, Helvetica, Arial, sans-serif" fill="#F2F0F8">
+<rect x="0" y="0" width="1120" height="1050" rx="0" fill="#0B0C10" stroke="none" stroke-width="1"/>
+<text x="48" y="43" fill="#B8A5FF" font-size="10" font-weight="700" text-anchor="start">01 / SYSTEM DESIGN</text>
+<text x="48" y="86" fill="#20211F" font-size="36" font-weight="700" text-anchor="start">OpenRAG architecture</text>
+<text x="48" y="113" fill="#9293A0" font-size="15" font-weight="400" text-anchor="start">A modular architecture for evidence-grounded knowledge intelligence.</text>
+<rect x="48" y="150" width="1024" height="91" rx="12" fill="#15171D" stroke="#30313C" stroke-width="1"/>
+<text x="72" y="178" fill="#B8A5FF" font-size="11" font-weight="700" text-anchor="start">01</text>
 <text x="112" y="179" fill="#20211F" font-size="16" font-weight="700" text-anchor="start">Experience layer</text>
-<text x="112" y="199" fill="#777973" font-size="11" font-weight="400" text-anchor="start">User applications and interaction</text>
-<rect x="930" y="162" width="70" height="23" rx="11" fill="#8B8D9118" stroke="none" stroke-width="1"/>
-<text x="965.0" y="178" fill="#8B8D91" font-size="9" font-weight="700" text-anchor="middle">Planned</text>
-<text x="112" y="223" fill="#777973" font-size="10" font-weight="400" text-anchor="start">Web application   /   Knowledge workspace   /   Chat and research interface</text>
-<line x1="560" y1="241" x2="560" y2="256" stroke="#7764A8" stroke-width="1"/>
-<rect x="48" y="256" width="1024" height="91" rx="12" fill="#FFFFFF" stroke="#DEDFDA" stroke-width="1"/>
-<text x="72" y="284" fill="#7764A8" font-size="11" font-weight="700" text-anchor="start">02</text>
+<text x="112" y="199" fill="#9293A0" font-size="11" font-weight="400" text-anchor="start">User applications and interaction</text>
+<rect x="930" y="162" width="70" height="23" rx="11" fill="#9293A018" stroke="none" stroke-width="1"/>
+<text x="965.0" y="178" fill="#9293A0" font-size="9" font-weight="700" text-anchor="middle">Planned</text>
+<text x="112" y="223" fill="#9293A0" font-size="10" font-weight="400" text-anchor="start">Web application   /   Knowledge workspace   /   Chat and research interface</text>
+<line x1="560" y1="241" x2="560" y2="256" stroke="#B8A5FF" stroke-width="1"/>
+<rect x="48" y="256" width="1024" height="91" rx="12" fill="#15171D" stroke="#30313C" stroke-width="1"/>
+<text x="72" y="284" fill="#B8A5FF" font-size="11" font-weight="700" text-anchor="start">02</text>
 <text x="112" y="285" fill="#20211F" font-size="16" font-weight="700" text-anchor="start">API and access</text>
-<text x="112" y="305" fill="#777973" font-size="11" font-weight="400" text-anchor="start">Application entry points and access control</text>
-<rect x="930" y="268" width="91.5" height="23" rx="11" fill="#477A6518" stroke="none" stroke-width="1"/>
-<text x="975.75" y="284" fill="#477A65" font-size="9" font-weight="700" text-anchor="middle">Implemented</text>
-<text x="112" y="329" fill="#777973" font-size="10" font-weight="400" text-anchor="start">FastAPI application   /   Versioned REST API   /   Health endpoint</text>
-<line x1="560" y1="347" x2="560" y2="362" stroke="#7764A8" stroke-width="1"/>
-<rect x="48" y="362" width="1024" height="91" rx="12" fill="#FFFFFF" stroke="#DEDFDA" stroke-width="1"/>
-<text x="72" y="390" fill="#7764A8" font-size="11" font-weight="700" text-anchor="start">03</text>
+<text x="112" y="305" fill="#9293A0" font-size="11" font-weight="400" text-anchor="start">Application entry points and access control</text>
+<rect x="930" y="268" width="91.5" height="23" rx="11" fill="#55B99A18" stroke="none" stroke-width="1"/>
+<text x="975.75" y="284" fill="#55B99A" font-size="9" font-weight="700" text-anchor="middle">Implemented</text>
+<text x="112" y="329" fill="#9293A0" font-size="10" font-weight="400" text-anchor="start">FastAPI application   /   Versioned REST API   /   Health endpoint</text>
+<line x1="560" y1="347" x2="560" y2="362" stroke="#B8A5FF" stroke-width="1"/>
+<rect x="48" y="362" width="1024" height="91" rx="12" fill="#15171D" stroke="#30313C" stroke-width="1"/>
+<text x="72" y="390" fill="#B8A5FF" font-size="11" font-weight="700" text-anchor="start">03</text>
 <text x="112" y="391" fill="#20211F" font-size="16" font-weight="700" text-anchor="start">Persistence layer</text>
-<text x="112" y="411" fill="#777973" font-size="11" font-weight="400" text-anchor="start">Application data and source storage</text>
-<rect x="930" y="374" width="91.5" height="23" rx="11" fill="#477A6518" stroke="none" stroke-width="1"/>
-<text x="975.75" y="390" fill="#477A65" font-size="9" font-weight="700" text-anchor="middle">Implemented</text>
-<text x="112" y="435" fill="#777973" font-size="10" font-weight="400" text-anchor="start">SQLAlchemy models   /   Alembic migrations   /   SQLite development database   /   Local document storage</text>
-<line x1="560" y1="453" x2="560" y2="468" stroke="#7764A8" stroke-width="1"/>
-<rect x="48" y="468" width="1024" height="91" rx="12" fill="#FFFFFF" stroke="#DEDFDA" stroke-width="1"/>
-<text x="72" y="496" fill="#7764A8" font-size="11" font-weight="700" text-anchor="start">04</text>
+<text x="112" y="411" fill="#9293A0" font-size="11" font-weight="400" text-anchor="start">Application data and source storage</text>
+<rect x="930" y="374" width="91.5" height="23" rx="11" fill="#55B99A18" stroke="none" stroke-width="1"/>
+<text x="975.75" y="390" fill="#55B99A" font-size="9" font-weight="700" text-anchor="middle">Implemented</text>
+<text x="112" y="435" fill="#9293A0" font-size="10" font-weight="400" text-anchor="start">SQLAlchemy models   /   Alembic migrations   /   SQLite development database   /   Local document storage</text>
+<line x1="560" y1="453" x2="560" y2="468" stroke="#B8A5FF" stroke-width="1"/>
+<rect x="48" y="468" width="1024" height="91" rx="12" fill="#15171D" stroke="#30313C" stroke-width="1"/>
+<text x="72" y="496" fill="#B8A5FF" font-size="11" font-weight="700" text-anchor="start">04</text>
 <text x="112" y="497" fill="#20211F" font-size="16" font-weight="700" text-anchor="start">Source ingestion</text>
-<text x="112" y="517" fill="#777973" font-size="11" font-weight="400" text-anchor="start">Connect and extract source material</text>
-<rect x="930" y="480" width="91.5" height="23" rx="11" fill="#477A6518" stroke="none" stroke-width="1"/>
-<text x="975.75" y="496" fill="#477A65" font-size="9" font-weight="700" text-anchor="middle">Implemented</text>
-<text x="112" y="541" fill="#777973" font-size="10" font-weight="400" text-anchor="start">PDF and TXT uploads   /   Document validation   /   Text extraction   /   Ingestion status tracking</text>
-<line x1="560" y1="559" x2="560" y2="574" stroke="#7764A8" stroke-width="1"/>
-<rect x="48" y="574" width="1024" height="91" rx="12" fill="#FFFFFF" stroke="#DEDFDA" stroke-width="1"/>
-<text x="72" y="602" fill="#7764A8" font-size="11" font-weight="700" text-anchor="start">05</text>
+<text x="112" y="517" fill="#9293A0" font-size="11" font-weight="400" text-anchor="start">Connect and extract source material</text>
+<rect x="930" y="480" width="91.5" height="23" rx="11" fill="#55B99A18" stroke="none" stroke-width="1"/>
+<text x="975.75" y="496" fill="#55B99A" font-size="9" font-weight="700" text-anchor="middle">Implemented</text>
+<text x="112" y="541" fill="#9293A0" font-size="10" font-weight="400" text-anchor="start">PDF and TXT uploads   /   Document validation   /   Text extraction   /   Ingestion status tracking</text>
+<line x1="560" y1="559" x2="560" y2="574" stroke="#B8A5FF" stroke-width="1"/>
+<rect x="48" y="574" width="1024" height="91" rx="12" fill="#15171D" stroke="#30313C" stroke-width="1"/>
+<text x="72" y="602" fill="#B8A5FF" font-size="11" font-weight="700" text-anchor="start">05</text>
 <text x="112" y="603" fill="#20211F" font-size="16" font-weight="700" text-anchor="start">Knowledge processing</text>
-<text x="112" y="623" fill="#777973" font-size="11" font-weight="400" text-anchor="start">Prepare evidence for retrieval</text>
-<rect x="930" y="586" width="70" height="23" rx="11" fill="#8B8D9118" stroke="none" stroke-width="1"/>
-<text x="965.0" y="602" fill="#8B8D91" font-size="9" font-weight="700" text-anchor="middle">Planned</text>
-<text x="112" y="647" fill="#777973" font-size="10" font-weight="400" text-anchor="start">Intelligent chunking   /   Metadata enrichment   /   Embeddings   /   Knowledge graph   /   Open Knowledge Format</text>
-<line x1="560" y1="665" x2="560" y2="680" stroke="#7764A8" stroke-width="1"/>
-<rect x="48" y="680" width="1024" height="91" rx="12" fill="#FFFFFF" stroke="#DEDFDA" stroke-width="1"/>
-<text x="72" y="708" fill="#7764A8" font-size="11" font-weight="700" text-anchor="start">06</text>
+<text x="112" y="623" fill="#9293A0" font-size="11" font-weight="400" text-anchor="start">Prepare evidence for retrieval</text>
+<rect x="930" y="586" width="70" height="23" rx="11" fill="#9293A018" stroke="none" stroke-width="1"/>
+<text x="965.0" y="602" fill="#9293A0" font-size="9" font-weight="700" text-anchor="middle">Planned</text>
+<text x="112" y="647" fill="#9293A0" font-size="10" font-weight="400" text-anchor="start">Intelligent chunking   /   Metadata enrichment   /   Embeddings   /   Knowledge graph   /   Open Knowledge Format</text>
+<line x1="560" y1="665" x2="560" y2="680" stroke="#B8A5FF" stroke-width="1"/>
+<rect x="48" y="680" width="1024" height="91" rx="12" fill="#15171D" stroke="#30313C" stroke-width="1"/>
+<text x="72" y="708" fill="#B8A5FF" font-size="11" font-weight="700" text-anchor="start">06</text>
 <text x="112" y="709" fill="#20211F" font-size="16" font-weight="700" text-anchor="start">Retrieval intelligence</text>
-<text x="112" y="729" fill="#777973" font-size="11" font-weight="400" text-anchor="start">Find and rank relevant evidence</text>
-<rect x="930" y="692" width="70" height="23" rx="11" fill="#8B8D9118" stroke="none" stroke-width="1"/>
-<text x="965.0" y="708" fill="#8B8D91" font-size="9" font-weight="700" text-anchor="middle">Planned</text>
-<text x="112" y="753" fill="#777973" font-size="10" font-weight="400" text-anchor="start">Vector retrieval   /   Lexical retrieval   /   Hybrid search   /   Reranking   /   GraphRAG</text>
-<line x1="560" y1="771" x2="560" y2="786" stroke="#7764A8" stroke-width="1"/>
-<rect x="48" y="786" width="1024" height="91" rx="12" fill="#FFFFFF" stroke="#DEDFDA" stroke-width="1"/>
-<text x="72" y="814" fill="#7764A8" font-size="11" font-weight="700" text-anchor="start">07</text>
+<text x="112" y="729" fill="#9293A0" font-size="11" font-weight="400" text-anchor="start">Find and rank relevant evidence</text>
+<rect x="930" y="692" width="70" height="23" rx="11" fill="#9293A018" stroke="none" stroke-width="1"/>
+<text x="965.0" y="708" fill="#9293A0" font-size="9" font-weight="700" text-anchor="middle">Planned</text>
+<text x="112" y="753" fill="#9293A0" font-size="10" font-weight="400" text-anchor="start">Vector retrieval   /   Lexical retrieval   /   Hybrid search   /   Reranking   /   GraphRAG</text>
+<line x1="560" y1="771" x2="560" y2="786" stroke="#B8A5FF" stroke-width="1"/>
+<rect x="48" y="786" width="1024" height="91" rx="12" fill="#15171D" stroke="#30313C" stroke-width="1"/>
+<text x="72" y="814" fill="#B8A5FF" font-size="11" font-weight="700" text-anchor="start">07</text>
 <text x="112" y="815" fill="#20211F" font-size="16" font-weight="700" text-anchor="start">Model and agent orchestration</text>
-<text x="112" y="835" fill="#777973" font-size="11" font-weight="400" text-anchor="start">Coordinate specialist intelligence</text>
-<rect x="930" y="798" width="70" height="23" rx="11" fill="#8B8D9118" stroke="none" stroke-width="1"/>
-<text x="965.0" y="814" fill="#8B8D91" font-size="9" font-weight="700" text-anchor="middle">Planned</text>
-<text x="112" y="859" fill="#777973" font-size="10" font-weight="400" text-anchor="start">Open-weight model registry   /   Task-based model routing   /   LangChain integrations   /   LangGraph workflows   /   Specialist agents</text>
-<line x1="560" y1="877" x2="560" y2="892" stroke="#7764A8" stroke-width="1"/>
-<rect x="48" y="892" width="1024" height="91" rx="12" fill="#FFFFFF" stroke="#DEDFDA" stroke-width="1"/>
-<text x="72" y="920" fill="#7764A8" font-size="11" font-weight="700" text-anchor="start">08</text>
+<text x="112" y="835" fill="#9293A0" font-size="11" font-weight="400" text-anchor="start">Coordinate specialist intelligence</text>
+<rect x="930" y="798" width="70" height="23" rx="11" fill="#9293A018" stroke="none" stroke-width="1"/>
+<text x="965.0" y="814" fill="#9293A0" font-size="9" font-weight="700" text-anchor="middle">Planned</text>
+<text x="112" y="859" fill="#9293A0" font-size="10" font-weight="400" text-anchor="start">Open-weight model registry   /   Task-based model routing   /   LangChain integrations   /   LangGraph workflows   /   Specialist agents</text>
+<line x1="560" y1="877" x2="560" y2="892" stroke="#B8A5FF" stroke-width="1"/>
+<rect x="48" y="892" width="1024" height="91" rx="12" fill="#15171D" stroke="#30313C" stroke-width="1"/>
+<text x="72" y="920" fill="#B8A5FF" font-size="11" font-weight="700" text-anchor="start">08</text>
 <text x="112" y="921" fill="#20211F" font-size="16" font-weight="700" text-anchor="start">Independent evaluation</text>
-<text x="112" y="941" fill="#777973" font-size="11" font-weight="400" text-anchor="start">Validate evidence and generated results</text>
-<rect x="930" y="904" width="70" height="23" rx="11" fill="#8B8D9118" stroke="none" stroke-width="1"/>
-<text x="965.0" y="920" fill="#8B8D91" font-size="9" font-weight="700" text-anchor="middle">Planned</text>
-<text x="112" y="965" fill="#777973" font-size="10" font-weight="400" text-anchor="start">Retrieval evaluation   /   Grounding and citation checks   /   Hallucination detection   /   Quality scoring   /   Retry and abstention policies</text>
-<text x="48" y="1000" fill="#777973" font-size="9" font-weight="700" text-anchor="start">STATUS</text>
-<rect x="110" y="984" width="91.5" height="23" rx="11" fill="#477A6518" stroke="none" stroke-width="1"/>
-<text x="155.75" y="1000" fill="#477A65" font-size="9" font-weight="700" text-anchor="middle">Implemented</text>
-<rect x="235" y="984" width="91.5" height="23" rx="11" fill="#A7793518" stroke="none" stroke-width="1"/>
-<text x="280.75" y="1000" fill="#A77935" font-size="9" font-weight="700" text-anchor="middle">In progress</text>
-<rect x="360" y="984" width="70" height="23" rx="11" fill="#8B8D9118" stroke="none" stroke-width="1"/>
-<text x="395.0" y="1000" fill="#8B8D91" font-size="9" font-weight="700" text-anchor="middle">Planned</text>
-<rect x="485" y="984" width="72.0" height="23" rx="11" fill="#477A6518" stroke="none" stroke-width="1"/>
-<text x="521.0" y="1000" fill="#477A65" font-size="9" font-weight="700" text-anchor="middle">Verified</text>
+<text x="112" y="941" fill="#9293A0" font-size="11" font-weight="400" text-anchor="start">Validate evidence and generated results</text>
+<rect x="930" y="904" width="70" height="23" rx="11" fill="#9293A018" stroke="none" stroke-width="1"/>
+<text x="965.0" y="920" fill="#9293A0" font-size="9" font-weight="700" text-anchor="middle">Planned</text>
+<text x="112" y="965" fill="#9293A0" font-size="10" font-weight="400" text-anchor="start">Retrieval evaluation   /   Grounding and citation checks   /   Hallucination detection   /   Quality scoring   /   Retry and abstention policies</text>
+<text x="48" y="1000" fill="#9293A0" font-size="9" font-weight="700" text-anchor="start">STATUS</text>
+<rect x="110" y="984" width="91.5" height="23" rx="11" fill="#55B99A18" stroke="none" stroke-width="1"/>
+<text x="155.75" y="1000" fill="#55B99A" font-size="9" font-weight="700" text-anchor="middle">Implemented</text>
+<rect x="235" y="984" width="91.5" height="23" rx="11" fill="#FF9B6218" stroke="none" stroke-width="1"/>
+<text x="280.75" y="1000" fill="#FF9B62" font-size="9" font-weight="700" text-anchor="middle">In progress</text>
+<rect x="360" y="984" width="70" height="23" rx="11" fill="#9293A018" stroke="none" stroke-width="1"/>
+<text x="395.0" y="1000" fill="#9293A0" font-size="9" font-weight="700" text-anchor="middle">Planned</text>
+<rect x="485" y="984" width="72.0" height="23" rx="11" fill="#B8A5FF18" stroke="none" stroke-width="1"/>
+<text x="521.0" y="1000" fill="#B8A5FF" font-size="9" font-weight="700" text-anchor="middle">Verified</text>
 </g></svg>

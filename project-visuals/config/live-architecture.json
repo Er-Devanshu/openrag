@@ -1,297 +1,149 @@
 {
-  "schema_version": "1.0",
-  "project": {
-    "name": "OpenRAG",
-    "tagline": "Open-source knowledge intelligence"
-  },
+  "project": "OpenRAG",
+  "title": "OPENRAG / MASTER ARCHITECTURE",
+  "subtitle": "A modular retrieval and knowledge intelligence system",
   "layers": [
     {
       "id": "experience",
-      "number": "01",
-      "name": "Experience layer",
-      "description": "User applications and interaction",
-      "status": "planned",
-      "color": [
-        0.57,
-        0.48,
-        0.82
-      ],
-      "z": 3.5,
+      "name": "EXPERIENCE",
+      "z": 3.0,
+      "color": [0.55, 0.44, 0.98],
+      "status": "in_progress",
       "components": [
         {
-          "name": "Web application",
-          "description": "Web application — User applications and interaction.",
-          "status": "planned"
+          "name": "Chat & Research",
+          "status": "planned",
+          "description": "User-facing research and conversational interface"
         },
         {
-          "name": "Knowledge workspace",
-          "description": "Knowledge workspace — User applications and interaction.",
-          "status": "planned"
+          "name": "Knowledge Workspace",
+          "status": "planned",
+          "description": "Knowledge-base management and exploration"
         },
         {
-          "name": "Chat and research interface",
-          "description": "Chat and research interface — User applications and interaction.",
-          "status": "planned"
-        }
-      ]
-    },
-    {
-      "id": "api",
-      "number": "02",
-      "name": "API and access",
-      "description": "Application entry points and access control",
-      "status": "implemented",
-      "color": [
-        0.46,
-        0.6,
-        0.88
-      ],
-      "z": 2.5,
-      "components": [
-        {
-          "name": "FastAPI application",
-          "description": "FastAPI application — Application entry points and access control.",
-          "status": "implemented"
-        },
-        {
-          "name": "Versioned REST API",
-          "description": "Versioned REST API — Application entry points and access control.",
-          "status": "implemented"
-        },
-        {
-          "name": "Health endpoint",
-          "description": "Health endpoint — Application entry points and access control.",
-          "status": "implemented"
-        }
-      ]
-    },
-    {
-      "id": "persistence",
-      "number": "03",
-      "name": "Persistence layer",
-      "description": "Application data and source storage",
-      "status": "implemented",
-      "color": [
-        0.36,
-        0.72,
-        0.78
-      ],
-      "z": 1.5,
-      "components": [
-        {
-          "name": "SQLAlchemy models",
-          "description": "SQLAlchemy models — Application data and source storage.",
-          "status": "implemented"
-        },
-        {
-          "name": "Alembic migrations",
-          "description": "Alembic migrations — Application data and source storage.",
-          "status": "implemented"
-        },
-        {
-          "name": "SQLite development database",
-          "description": "SQLite development database — Application data and source storage.",
-          "status": "implemented"
-        },
-        {
-          "name": "Local document storage",
-          "description": "Local document storage — Application data and source storage.",
-          "status": "implemented"
+          "name": "API Gateway",
+          "status": "implemented",
+          "description": "FastAPI application and versioned API endpoints"
         }
       ]
     },
     {
       "id": "ingestion",
-      "number": "04",
-      "name": "Source ingestion",
-      "description": "Connect and extract source material",
-      "status": "implemented",
-      "color": [
-        0.36,
-        0.72,
-        0.58
-      ],
-      "z": 0.5,
+      "name": "INGESTION",
+      "z": 1.8,
+      "color": [0.65, 0.53, 0.96],
+      "status": "in_progress",
       "components": [
         {
-          "name": "PDF and TXT uploads",
-          "description": "PDF and TXT uploads — Connect and extract source material.",
-          "status": "implemented"
+          "name": "Connectors",
+          "status": "in_progress",
+          "description": "Source connection and document upload"
         },
         {
-          "name": "Document validation",
-          "description": "Document validation — Connect and extract source material.",
-          "status": "implemented"
+          "name": "Validation",
+          "status": "implemented",
+          "description": "File type, size and content validation"
         },
         {
-          "name": "Text extraction",
-          "description": "Text extraction — Connect and extract source material.",
-          "status": "implemented"
-        },
-        {
-          "name": "Ingestion status tracking",
-          "description": "Ingestion status tracking — Connect and extract source material.",
-          "status": "implemented"
+          "name": "Extraction",
+          "status": "implemented",
+          "description": "Text extraction from supported documents"
         }
       ]
     },
     {
       "id": "knowledge",
-      "number": "05",
-      "name": "Knowledge processing",
-      "description": "Prepare evidence for retrieval",
+      "name": "KNOWLEDGE",
+      "z": 0.6,
+      "color": [0.46, 0.39, 0.83],
       "status": "planned",
-      "color": [
-        0.76,
-        0.6,
-        0.38
-      ],
-      "z": -0.5,
       "components": [
         {
-          "name": "Intelligent chunking",
-          "description": "Intelligent chunking — Prepare evidence for retrieval.",
-          "status": "planned"
+          "name": "Parsing",
+          "status": "planned",
+          "description": "Document structure and content interpretation"
         },
         {
-          "name": "Metadata enrichment",
-          "description": "Metadata enrichment — Prepare evidence for retrieval.",
-          "status": "planned"
+          "name": "Chunking",
+          "status": "planned",
+          "description": "Segmentation into retrieval-ready knowledge units"
         },
         {
           "name": "Embeddings",
-          "description": "Embeddings — Prepare evidence for retrieval.",
-          "status": "planned"
-        },
-        {
-          "name": "Knowledge graph",
-          "description": "Knowledge graph — Prepare evidence for retrieval.",
-          "status": "planned"
-        },
-        {
-          "name": "Open Knowledge Format",
-          "description": "Open Knowledge Format — Prepare evidence for retrieval.",
-          "status": "planned"
+          "status": "planned",
+          "description": "Semantic vector representation"
         }
       ]
     },
     {
       "id": "retrieval",
-      "number": "06",
-      "name": "Retrieval intelligence",
-      "description": "Find and rank relevant evidence",
+      "name": "RETRIEVAL",
+      "z": -0.6,
+      "color": [0.38, 0.49, 0.76],
       "status": "planned",
-      "color": [
-        0.74,
-        0.46,
-        0.66
-      ],
-      "z": -1.5,
       "components": [
         {
-          "name": "Vector retrieval",
-          "description": "Vector retrieval — Find and rank relevant evidence.",
-          "status": "planned"
+          "name": "Vector Search",
+          "status": "planned",
+          "description": "Semantic similarity retrieval"
         },
         {
-          "name": "Lexical retrieval",
-          "description": "Lexical retrieval — Find and rank relevant evidence.",
-          "status": "planned"
-        },
-        {
-          "name": "Hybrid search",
-          "description": "Hybrid search — Find and rank relevant evidence.",
-          "status": "planned"
+          "name": "Hybrid Search",
+          "status": "planned",
+          "description": "Combination of lexical and semantic retrieval"
         },
         {
           "name": "Reranking",
-          "description": "Reranking — Find and rank relevant evidence.",
-          "status": "planned"
-        },
-        {
-          "name": "GraphRAG",
-          "description": "GraphRAG — Find and rank relevant evidence.",
-          "status": "planned"
+          "status": "planned",
+          "description": "Relevance-based candidate refinement"
         }
       ]
     },
     {
       "id": "orchestration",
-      "number": "07",
-      "name": "Model and agent orchestration",
-      "description": "Coordinate specialist intelligence",
+      "name": "ORCHESTRATION",
+      "z": -1.8,
+      "color": [0.73, 0.46, 0.38],
       "status": "planned",
-      "color": [
-        0.52,
-        0.62,
-        0.82
-      ],
-      "z": -2.5,
       "components": [
         {
-          "name": "Open-weight model registry",
-          "description": "Open-weight model registry — Coordinate specialist intelligence.",
-          "status": "planned"
+          "name": "Model Router",
+          "status": "planned",
+          "description": "Task-aware model selection"
         },
         {
-          "name": "Task-based model routing",
-          "description": "Task-based model routing — Coordinate specialist intelligence.",
-          "status": "planned"
+          "name": "Agent Graph",
+          "status": "planned",
+          "description": "Coordinated workflow execution"
         },
         {
-          "name": "LangChain integrations",
-          "description": "LangChain integrations — Coordinate specialist intelligence.",
-          "status": "planned"
-        },
-        {
-          "name": "LangGraph workflows",
-          "description": "LangGraph workflows — Coordinate specialist intelligence.",
-          "status": "planned"
-        },
-        {
-          "name": "Specialist agents",
-          "description": "Specialist agents — Coordinate specialist intelligence.",
-          "status": "planned"
+          "name": "Specialist Agents",
+          "status": "planned",
+          "description": "Dedicated research, retrieval and analysis agents"
         }
       ]
     },
     {
       "id": "evaluation",
-      "number": "08",
-      "name": "Independent evaluation",
-      "description": "Validate evidence and generated results",
+      "name": "EVALUATION",
+      "z": -3.0,
+      "color": [0.91, 0.51, 0.34],
       "status": "planned",
-      "color": [
-        0.72,
-        0.56,
-        0.84
-      ],
-      "z": -3.5,
       "components": [
         {
-          "name": "Retrieval evaluation",
-          "description": "Retrieval evaluation — Validate evidence and generated results.",
-          "status": "planned"
+          "name": "Evidence Check",
+          "status": "planned",
+          "description": "Evidence sufficiency and source verification"
         },
         {
-          "name": "Grounding and citation checks",
-          "description": "Grounding and citation checks — Validate evidence and generated results.",
-          "status": "planned"
+          "name": "Grounding",
+          "status": "planned",
+          "description": "Answer-to-evidence consistency checks"
         },
         {
-          "name": "Hallucination detection",
-          "description": "Hallucination detection — Validate evidence and generated results.",
-          "status": "planned"
-        },
-        {
-          "name": "Quality scoring",
-          "description": "Quality scoring — Validate evidence and generated results.",
-          "status": "planned"
-        },
-        {
-          "name": "Retry and abstention policies",
-          "description": "Retry and abstention policies — Validate evidence and generated results.",
-          "status": "planned"
+          "name": "Abstention",
+          "status": "planned",
+          "description": "Refusal to answer when evidence is insufficient"
         }
       ]
     }
