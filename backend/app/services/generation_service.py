@@ -80,10 +80,7 @@ def generate_grounded_answer(
         raise ValueError("Question cannot be empty.")
     if not matches:
         return GeneratedAnswer(
-            answer=(
-                "The available documents do not contain enough information "
-                "to answer this question."
-            ),
+            answer="The documents do not contain enough information to answer this question.",
             status="insufficient_context",
             citations=[],
         )
@@ -91,10 +88,7 @@ def generate_grounded_answer(
     context, source_lookup = _build_context(matches)
     if not source_lookup:
         return GeneratedAnswer(
-            answer=(
-                "The available documents do not contain enough information "
-                "to answer this question."
-            ),
+            answer="The documents do not contain enough information to answer this question.",
             status="insufficient_context",
             citations=[],
         )
@@ -110,10 +104,7 @@ def generate_grounded_answer(
 
     if not valid_ids:
         return GeneratedAnswer(
-            answer=(
-                "The available documents do not contain enough verifiable "
-                "evidence to answer this question."
-            ),
+            answer="The documents do not provide enough verifiable evidence to answer this question.",
             status="insufficient_context",
             citations=[],
         )
