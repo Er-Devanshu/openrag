@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from app.services.generation.base import GenerationProvider
 from app.services.retrieval_service import RetrievalMatch
 
-_CITATION_PATTERN = re.compile(r"\\[(S\\d+)\\]")
+_CITATION_PATTERN = re.compile(r"\[(S\d+)\]")
 _DEFAULT_MAX_CONTEXT_CHARACTERS = 18_000
 _MAX_CHUNK_CHARACTERS = 5_000
 _MAX_EXCERPT_CHARACTERS = 700
