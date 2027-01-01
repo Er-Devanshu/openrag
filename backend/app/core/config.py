@@ -15,6 +15,8 @@ class Settings(BaseSettings):
     debug: bool = True
     api_v1_prefix: str = "/api/v1"
     database_url: str = "sqlite:///./openrag.db"
+    embedding_model_name: str = "BAAI/bge-small-en-v1.5"
+    embedding_batch_size: int = 32
 
     model_config = SettingsConfigDict(
         env_prefix="OPENRAG_",
