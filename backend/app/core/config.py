@@ -1,6 +1,7 @@
 from functools import lru_cache
 from pathlib import Path
 
+from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
@@ -17,6 +18,13 @@ class Settings(BaseSettings):
     database_url: str = "sqlite:///./openrag.db"
     embedding_model_name: str = "BAAI/bge-small-en-v1.5"
     embedding_batch_size: int = 32
+    hf_token: SecretStr | None = None
+    generation_model_name: str = "openai/gpt-oss-20b:fastest"
+    generation_provider: str = "auto"
+    generation_timeout_seconds: float = 90.0
+    generation_max_tokens: int = 700
+    generation_temperature: float = 0.1
+    generation_context_max_characters: int = 18000
 
     model_config = SettingsConfigDict(
         env_prefix="OPENRAG_",
