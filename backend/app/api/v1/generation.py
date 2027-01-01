@@ -65,6 +65,7 @@ def ask_knowledge_base_endpoint(
             question=payload.question,
             matches=matches,
             provider=generation_provider,
+            max_context_characters=settings.generation_context_max_characters,
         )
     except ValueError as exc:
         raise HTTPException(
