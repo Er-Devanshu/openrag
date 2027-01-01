@@ -1,7 +1,7 @@
 """Local open-source embedding provider backed by Sentence Transformers."""
 
-from functools import lru_cache
 from collections.abc import Sequence
+from functools import lru_cache
 from typing import Any
 
 from app.core.config import get_settings
@@ -19,7 +19,8 @@ class LocalSentenceTransformer:
                 "Install with: pip install -e '.[dev,embeddings]'"
             ) from exc
 
-        self._model: Any = SentenceTransformer(model_name, device="mps" if self._mps_available() else "cpu")
+        device = "mps" if self._mps_available() else "cpu"
+        self._model: Any = SentenceTransformer(model_name, device=device)
         self._model_name = model_name
         self._dimensions = int(self._model.get_sentence_embedding_dimension())
 
