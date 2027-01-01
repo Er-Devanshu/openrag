@@ -86,9 +86,7 @@ def test_reingestion_replaces_old_chunks(
 
     old_chunk_ids = set(
         db.scalars(
-            select(StoredDocumentChunk.id).where(
-                StoredDocumentChunk.document_id == document.id
-            )
+            select(StoredDocumentChunk.id).where(StoredDocumentChunk.document_id == document.id)
         ).all()
     )
     source_path.write_text("Replacement source text.", encoding="utf-8")
@@ -96,9 +94,7 @@ def test_reingestion_replaces_old_chunks(
     processed = process_document(document, db)
 
     chunks = db.scalars(
-        select(StoredDocumentChunk).where(
-            StoredDocumentChunk.document_id == document.id
-        )
+        select(StoredDocumentChunk).where(StoredDocumentChunk.document_id == document.id)
     ).all()
 
     assert processed.status == "completed"

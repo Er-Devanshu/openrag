@@ -32,9 +32,7 @@ def process_document(document: Document, db: Session) -> Document:
         # Replace chunks and document state in one transaction. If insertion
         # fails, the deletion is rolled back and no partial chunk set is stored.
         db.execute(
-            delete(StoredDocumentChunk).where(
-                StoredDocumentChunk.document_id == document_id
-            )
+            delete(StoredDocumentChunk).where(StoredDocumentChunk.document_id == document_id)
         )
         db.add_all(
             [
@@ -67,9 +65,7 @@ def process_document(document: Document, db: Session) -> Document:
         failed_document.status = "failed"
         failed_document.error_message = str(exc)[:2000]
         db.execute(
-            delete(StoredDocumentChunk).where(
-                StoredDocumentChunk.document_id == document_id
-            )
+            delete(StoredDocumentChunk).where(StoredDocumentChunk.document_id == document_id)
         )
         db.commit()
         db.refresh(failed_document)
