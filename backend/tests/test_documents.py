@@ -212,3 +212,85 @@ async def test_get_document_text_rejects_unprocessed_document(
         )
 
     assert response.status_code == 409
+
+
+@pytest.mark.anyio
+async def test_embed_ingested_document_persists_vectors(
+    test_app: FastAPI,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from collections.abc import Sequence
+
+    class FakeProvider:
+        model_name = "test/fake"
+        dimensions = 3
+
+        def embed_documents(self, texts: Sequence[str]) -> list[list[float]]:
+            return [[0.1, 0.2, 0.3] for _ in texts]
+
+    monkeypatch.setattr(
+        "app.api.v1.documents.get_local_embedding_provider",
+        lambda model_name: FakeProvider(),
+    )
+    transport = httpx.ASGITransport(app=test_app)
+
+    async with httpx.AsyncClient(
+        transport=transport,
+        base_url="http://test",
+    ) as client:
+        knowledge_base_response = await client.post(
+            "/api/v1/knowledge-bases",
+            json={"name": "Embedding API Test"},
+        )
+        knowledge_base_id = knowledge_base_response.json()["id"]
+
+        upload_response = await client.post(
+            f"/api/v1/knowledge-bases/{knowledge_base_id}/documents",
+            files={"file": ("notes.txt", b"Embedding endpoint test content.", "text/plain")},
+        )
+        document_id = upload_response.json()["id"]
+
+        ingest_response = await client.post(
+            f"/api/v1/knowledge-bases/{knowledge_base_id}/documents/{document_id}/ingest"
+        )
+        assert ingest_response.status_code == 200
+
+        embedding_response = await client.post(
+            f"/api/v1/knowledge-bases/{knowledge_base_id}/documents/{document_id}/embed"
+        )
+
+    assert embedding_response.status_code == 200
+    payload = embedding_response.json()
+    assert payload["document_id"] == document_id
+    assert payload["embedded_chunks"] > 0
+    assert payload["model_name"] == "test/fake"
+    assert payload["dimensions"] == 3
+
+
+@pytest.mark.anyio
+async def test_embed_document_rejects_document_not_ingested(
+    test_app: FastAPI,
+) -> None:
+    transport = httpx.ASGITransport(app=test_app)
+
+    async with httpx.AsyncClient(
+        transport=transport,
+        base_url="http://test",
+    ) as client:
+        knowledge_base_response = await client.post(
+            "/api/v1/knowledge-bases",
+            json={"name": "Pending Embedding Test"},
+        )
+        knowledge_base_id = knowledge_base_response.json()["id"]
+
+        upload_response = await client.post(
+            f"/api/v1/knowledge-bases/{knowledge_base_id}/documents",
+            files={"file": ("pending.txt", b"Not ingested yet.", "text/plain")},
+        )
+        document_id = upload_response.json()["id"]
+
+        response = await client.post(
+            f"/api/v1/knowledge-bases/{knowledge_base_id}/documents/{document_id}/embed"
+        )
+
+    assert response.status_code == 409
