@@ -8,6 +8,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.db.base import Base
 
 if TYPE_CHECKING:
+    from app.models.document_chunk import StoredDocumentChunk
     from app.models.knowledge_base import KnowledgeBase
 
 
@@ -81,4 +82,11 @@ class Document(Base):
 
     knowledge_base: Mapped["KnowledgeBase"] = relationship(
         back_populates="documents",
+    )
+
+    chunks: Mapped[list["StoredDocumentChunk"]] = relationship(
+        back_populates="document",
+        cascade="all, delete-orphan",
+        passive_deletes=True,
+        order_by="StoredDocumentChunk.chunk_index",
     )
