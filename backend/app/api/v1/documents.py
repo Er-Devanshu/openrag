@@ -4,12 +4,16 @@ from fastapi import APIRouter, Depends, File, HTTPException, UploadFile, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.core.config import get_settings
 from app.db.session import get_db
 from app.models.document import Document
 from app.models.knowledge_base import KnowledgeBase
 from app.schemas.document import DocumentResponse, DocumentTextResponse
+from app.schemas.embedding import DocumentEmbeddingResponse
 from app.services.document_processor import process_document
 from app.services.document_storage import validate_and_store_upload
+from app.services.embedding_service import embed_document_chunks
+from app.services.embeddings.local import get_local_embedding_provider
 
 router = APIRouter(
     prefix="/knowledge-bases",
@@ -72,7 +76,7 @@ def ingest_document(
     document_id: str,
     db: Session = Depends(get_db),
 ) -> Document:
-    """Extract and persist text from an uploaded document."""
+    """Extract, chunk and persist text from an uploaded document."""
 
     statement = select(Document).where(
         Document.id == document_id,
@@ -93,6 +97,54 @@ def ingest_document(
         )
 
     return process_document(document, db)
+
+
+@router.post(
+    "/{knowledge_base_id}/documents/{document_id}/embed",
+    response_model=DocumentEmbeddingResponse,
+)
+def embed_document(
+    knowledge_base_id: str,
+    document_id: str,
+    db: Session = Depends(get_db),
+) -> DocumentEmbeddingResponse:
+    """Generate and persist local embeddings for an ingested document."""
+
+    document = db.scalar(
+        select(Document).where(
+            Document.id == document_id,
+            Document.knowledge_base_id == knowledge_base_id,
+        )
+    )
+    if document is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Document not found in this knowledge base.",
+        )
+    if document.status != "completed":
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Ingest the document successfully before generating embeddings.",
+        )
+
+    settings = get_settings()
+    provider = get_local_embedding_provider(settings.embedding_model_name)
+    try:
+        embedded_chunks = embed_document_chunks(
+            document_id=document.id,
+            db=db,
+            provider=provider,
+            batch_size=settings.embedding_batch_size,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(exc)) from exc
+
+    return DocumentEmbeddingResponse(
+        document_id=document.id,
+        embedded_chunks=embedded_chunks,
+        model_name=provider.model_name,
+        dimensions=provider.dimensions,
+    )
 
 
 @router.get(
