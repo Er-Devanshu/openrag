@@ -128,8 +128,8 @@ def embed_document(
         )
 
     settings = get_settings()
-    provider = get_local_embedding_provider(settings.embedding_model_name)
     try:
+        provider = get_local_embedding_provider(settings.embedding_model_name)
         embedded_chunks = embed_document_chunks(
             document_id=document.id,
             db=db,
@@ -138,6 +138,8 @@ def embed_document(
         )
     except ValueError as exc:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(exc)) from exc
+    except RuntimeError as exc:
+        raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=str(exc)) from exc
 
     return DocumentEmbeddingResponse(
         document_id=document.id,
