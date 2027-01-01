@@ -1,8 +1,7 @@
 from datetime import UTC, datetime
-from typing import Any
 
 from sqlalchemy import JSON, DateTime, ForeignKey, Integer, String, UniqueConstraint
-from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.base import Base
 
@@ -31,4 +30,3 @@ class StoredChunkEmbedding(Base):
         default=lambda: datetime.now(UTC),
         nullable=False,
     )
-    chunk: Mapped[Any] = relationship()
