@@ -351,6 +351,16 @@ class OpenRAGRenderer:
             [(self.grid_buffer, "3f", "in_position")],
         )
 
+        # Reuse connection GPU resources across frames.
+        self.connection_resources = []
+        for _ in range(max(0, len(self.layers) - 1) * 3):
+            buffer = self.ctx.buffer(reserve=6 * 4, dynamic=True)
+            vao = self.ctx.vertex_array(
+                self.line_program,
+                [(buffer, "3f", "in_position")],
+            )
+            self.connection_resources.append((buffer, vao))
+
         self.camera_yaw = math.radians(-28)
         self.camera_pitch = math.radians(25)
         self.camera_distance = 15.5
@@ -375,8 +385,11 @@ class OpenRAGRenderer:
         self.title_font = pygame.font.SysFont("Menlo", 24, bold=True)
 
         self.text_cache = {}
-        self.text_vao = None
-        self.text_buffer = None
+        self.text_buffer = self.ctx.buffer(reserve=6 * 4 * 4, dynamic=True)
+        self.text_vao = self.ctx.vertex_array(
+            self.text_program,
+            [(self.text_buffer, "2f 2f", "in_position", "in_uv")],
+        )
 
         self.running = True
         self.clock = pygame.time.Clock()
@@ -656,11 +669,9 @@ class OpenRAGRenderer:
                     dtype="f4",
                 )
 
-                buffer = self.ctx.buffer(vertices.tobytes())
-                vao = self.ctx.vertex_array(
-                    self.line_program,
-                    [(buffer, "3f", "in_position")],
-                )
+                resource_index = layer_index * 3 + component_index
+                buffer, vao = self.connection_resources[resource_index]
+                buffer.write(vertices.tobytes())
 
                 model = np.identity(4, dtype="f4")
                 self.line_program["mvp"].write(
@@ -671,9 +682,6 @@ class OpenRAGRenderer:
                 )
 
                 vao.render(moderngl.LINES)
-
-                vao.release()
-                buffer.release()
 
                 # Moving light marker along the connection.
                 phase = (elapsed * 0.45 + component_index * 0.23) % 1.0
@@ -732,19 +740,12 @@ class OpenRAGRenderer:
             x1, y1, 0, 0,
         ], dtype="f4")
 
-        buffer = self.ctx.buffer(vertices.tobytes())
-        vao = self.ctx.vertex_array(
-            self.text_program,
-            [(buffer, "2f 2f", "in_position", "in_uv")],
-        )
+        self.text_buffer.write(vertices.tobytes())
 
         texture.use(location=0)
         self.text_program["text_color"].value = (1.0, 1.0, 1.0)
 
-        vao.render(moderngl.TRIANGLES)
-
-        vao.release()
-        buffer.release()
+        self.text_vao.render(moderngl.TRIANGLES, vertices=6)
 
     def draw_hud(self):
         self.ctx.disable(moderngl.DEPTH_TEST)
@@ -778,7 +779,7 @@ class OpenRAGRenderer:
             self.small_font,
         )
         self.draw_text(
-            "1-6  ISOLATE LAYER",
+            "1-7  ISOLATE LAYER",
             37,
             self.height - 53,
             (180, 170, 215),
@@ -981,7 +982,7 @@ class OpenRAGRenderer:
                 elif event.key == pygame.K_0:
                     self.isolated_layer = None
 
-                elif pygame.K_1 <= event.key <= pygame.K_6:
+                elif pygame.K_1 <= event.key <= pygame.K_7:
                     index = event.key - pygame.K_1
                     if index < len(self.layers):
                         self.isolated_layer = index
@@ -1100,10 +1101,16 @@ class OpenRAGRenderer:
             self.outline_buffer,
             self.grid_vao,
             self.grid_buffer,
+            self.text_vao,
+            self.text_buffer,
             self.cube_program,
             self.line_program,
             self.text_program,
         ]
+
+        for buffer, vao in self.connection_resources:
+            vao.release()
+            buffer.release()
 
         for resource in resources:
             resource.release()
