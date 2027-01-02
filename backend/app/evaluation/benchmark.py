@@ -28,9 +28,7 @@ def load_dataset(path: Path) -> list[dict[str, Any]]:
             try:
                 item = json.loads(line)
             except json.JSONDecodeError as exc:
-                raise ValueError(
-                    f"Invalid JSON on dataset line {line_number}: {exc.msg}"
-                ) from exc
+                raise ValueError(f"Invalid JSON on dataset line {line_number}: {exc.msg}") from exc
 
             if not isinstance(item, dict):
                 raise ValueError(f"Dataset line {line_number} must contain a JSON object.")
@@ -83,10 +81,7 @@ def search_api(
     timeout_seconds: float,
 ) -> dict[str, Any]:
     """Call the existing OpenRAG semantic search endpoint."""
-    url = (
-        f"{base_url.rstrip('/')}/api/v1/knowledge-bases/"
-        f"{knowledge_base_id}/search"
-    )
+    url = f"{base_url.rstrip('/')}/api/v1/knowledge-bases/{knowledge_base_id}/search"
     payload = json.dumps(
         {
             "query": query,
@@ -110,8 +105,8 @@ def search_api(
         raise RuntimeError(f"OpenRAG API returned HTTP {exc.code}: {body}") from exc
     except URLError as exc:
         raise RuntimeError(f"Could not connect to OpenRAG API: {exc.reason}") from exc
-    except (TimeoutError, json.JSONDecodeError) as exc:
-        raise RuntimeError(f"OpenRAG API request failed: {exc}") from exc
+    except TimeoutError as exc:
+        raise RuntimeError("OpenRAG API request timed out.") from exc
 
     if not isinstance(result, dict) or not isinstance(result.get("results"), list):
         raise RuntimeError("OpenRAG API returned an unexpected search response.")
@@ -128,7 +123,7 @@ def run_benchmark(
     max_chunks_per_document: int,
     timeout_seconds: float,
 ) -> dict[str, Any]:
-    """Execute labelled queries and calculate aggregate ranking metrics."""
+    """Execute all labelled queries and calculate aggregate ranking metrics."""
     query_results: list[dict[str, Any]] = []
     model_names: set[str] = set()
     dimensions: set[int] = set()
@@ -158,6 +153,7 @@ def run_benchmark(
             item["relevant_chunk_ids"],
             k=top_k,
         )
+
         query_results.append(
             {
                 "query_id": item["query_id"],
@@ -171,7 +167,10 @@ def run_benchmark(
     if len(model_names) > 1 or len(dimensions) > 1:
         raise RuntimeError("The benchmark returned inconsistent embedding metadata.")
 
-    aggregate = aggregate_query_metrics(query_results_metrics(query_results), k=top_k)
+    aggregate = aggregate_query_metrics(
+        [result["metrics"] for result in query_results],
+        k=top_k,
+    )
 
     return {
         "benchmark_version": 1,
@@ -188,13 +187,6 @@ def run_benchmark(
         "aggregate_metrics": aggregate,
         "query_results": query_results,
     }
-
-
-def query_results_metrics(
-    query_results: list[dict[str, Any]],
-) -> list[dict[str, Any]]:
-    """Extract metric dictionaries from detailed query results."""
-    return [result["metrics"] for result in query_results]
 
 
 def main() -> int:
@@ -241,7 +233,7 @@ def main() -> int:
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(rendered + "\n", encoding="utf-8")
-        print(f"Report saved to {args.output}", file=sys.stderr)
+        print(f"\nReport saved to {args.output}", file=sys.stderr)
 
     return 0
 

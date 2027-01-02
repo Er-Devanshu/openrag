@@ -58,12 +58,8 @@ def aggregate_query_metrics(
         raise ValueError("Cannot aggregate an empty evaluation result set.")
 
     return {
-        f"precision@{k}": mean(
-            float(result[f"precision@{k}"]) for result in query_results
-        ),
-        f"recall@{k}": mean(
-            float(result[f"recall@{k}"]) for result in query_results
-        ),
+        f"precision@{k}": mean(float(result[f"precision@{k}"]) for result in query_results),
+        f"recall@{k}": mean(float(result[f"recall@{k}"]) for result in query_results),
         "mrr": mean(float(result["reciprocal_rank"]) for result in query_results),
         f"ndcg@{k}": mean(float(result[f"ndcg@{k}"]) for result in query_results),
     }
