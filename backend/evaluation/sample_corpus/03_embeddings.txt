@@ -1,0 +1,13 @@
+TEXT EMBEDDINGS: VECTOR REPRESENTATION AND MODEL CONSISTENCY
+
+A text embedding is a numerical vector intended to represent semantic features of a text passage. An embedding model maps input text to a vector in a fixed-dimensional space. Texts with related meanings may have vectors that are close under a chosen similarity measure, although similarity is not proof that two passages answer the same question.
+
+Dense retrieval commonly embeds document chunks during indexing and embeds a user query at search time. Both operations must use compatible model weights, preprocessing, pooling, and vector dimensions. Comparing vectors produced by different embedding models is generally invalid even if their dimensions happen to match. Persisting the model name and dimension alongside each vector helps prevent accidental mixing.
+
+Cosine similarity measures the cosine of the angle between two non-zero vectors. It is often used when vector magnitude is not intended to represent relevance. For vectors a and b, cosine similarity is the dot product divided by the product of their Euclidean norms. If vectors are normalized to unit length, cosine similarity is equal to their dot product. Implementations should reject zero vectors and non-finite values and should validate dimensions before calculating scores.
+
+Some embedding models use task-specific instructions or prefixes for queries and passages. These instructions are part of the model's expected input format, not decorative text. Applying the query instruction to document passages, or omitting it when required, can reduce retrieval quality. The exact model configuration should therefore be consistent between indexing and search.
+
+Local inference can keep document text and vectors on a user's machine, but it requires model weights, memory, and compute resources. Hosted inference moves computation to a provider and introduces network, privacy, rate-limit, and cost considerations. The deployment choice should be explicit. A system should not describe hosted inference as local processing.
+
+Embedding quality should be evaluated on the intended domain. General semantic similarity does not guarantee strong performance on product identifiers, acronyms, rare technical terms, numeric values, or exact version strings. A retrieval test set should include these cases and compare model behavior using labelled relevant passages.
