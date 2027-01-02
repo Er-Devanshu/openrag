@@ -27,7 +27,7 @@ def ask_knowledge_base_endpoint(
     payload: AnswerRequest,
     db: Session = Depends(get_db),
 ) -> AnswerResponse:
-    """Answer a question using retrieved knowledge-base evidence."""
+    """Answer a question using diversified knowledge-base evidence."""
 
     if db.get(KnowledgeBase, knowledge_base_id) is None:
         raise HTTPException(
@@ -44,6 +44,7 @@ def ask_knowledge_base_endpoint(
             provider=embedding_provider,
             db=db,
             top_k=payload.top_k,
+            max_chunks_per_document=payload.max_chunks_per_document,
         )
 
         if not matches:
