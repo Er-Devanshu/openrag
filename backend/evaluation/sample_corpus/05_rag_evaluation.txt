@@ -1,0 +1,13 @@
+RAG EVALUATION: LABELS, METRICS, AND EXPERIMENT DESIGN
+
+Retrieval-augmented generation systems should be evaluated in separate stages. Retrieval evaluation asks whether the system finds the passages needed to answer a question. Generation evaluation asks whether the answer is correct, grounded in the retrieved evidence, appropriately cited, and willing to abstain when evidence is insufficient. A fluent answer does not prove that retrieval was successful.
+
+A labelled retrieval dataset contains queries and one or more relevant chunk identifiers for each query. Labels should be assigned by reading the source corpus and identifying passages that genuinely contain evidence needed to answer the query. Do not label a chunk relevant merely because the retriever returned it. That practice creates circular evaluation and rewards the current system's mistakes.
+
+Precision at k is the fraction of the first k returned results that are relevant. Recall at k is the fraction of all labelled relevant passages that appear in the first k results. Mean reciprocal rank averages the reciprocal of the rank of the first relevant result across queries. Normalized discounted cumulative gain rewards relevant results appearing earlier in the ranking and can represent graded relevance when labels support it. Metric definitions, duplicate handling, and behavior when fewer than k results are returned must be fixed and documented.
+
+A useful dataset includes factual lookups, paraphrases, multi-part questions, exact terminology, numeric details, comparisons, and questions whose answer depends on a particular section. It should also include unanswerable queries, but those should be evaluated with an explicit abstention protocol rather than inventing relevant chunk identifiers.
+
+The dataset should be split or versioned carefully when retrieval settings are tuned. Repeatedly changing the system against the same small set can overfit the benchmark. Keep a stable holdout set for final comparisons, record the embedding model and retrieval parameters, and compare experiments using the same queries and labels.
+
+A benchmark report should include dataset version, knowledge-base identity, model name, top-k, diversity settings, per-query metrics, aggregate metrics, and failures. Aggregate scores alone can hide important weaknesses. Inspect individual misses and determine whether the cause is extraction quality, chunk boundaries, embedding behavior, ranking, filters, or incorrect labels.
