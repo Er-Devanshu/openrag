@@ -54,6 +54,21 @@ For each query, inspect the knowledge-base documents and identify every chunk
 that provides meaningful evidence. Label relevance independently of the
 retrieval ranking.
 
+## Included sample dataset
+
+`retrieval_dataset.jsonl` contains 40 manually assigned queries and chunk-level
+relevance labels for the six files in
+`backend/evaluation/sample_corpus/`. The labels were assigned from the
+persisted chunk contents, independently of search rankings.
+
+**Important:** the current dataset stores concrete chunk IDs from one seeded
+knowledge-base instance. Chunk IDs are tied to document identity, so this
+dataset will not automatically match a different database or a fresh seed in
+another installation. Reuse it with the same database and seeded documents;
+otherwise regenerate the labels against that installation's persisted chunk
+IDs before running the benchmark. Do not treat a missing ID as an irrelevant
+chunk.
+
 ## Run the benchmark
 
 Start the OpenRAG API and ensure the target knowledge base has completed

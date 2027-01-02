@@ -1,0 +1,13 @@
+DOCUMENT INGESTION: VALIDATION, EXTRACTION, AND TRACEABILITY
+
+Document ingestion converts source files into searchable text while preserving enough metadata to trace every retrieved passage back to its origin. A reliable ingestion pipeline separates file validation, storage, text extraction, normalization, chunking, and persistence. Each stage should have an explicit outcome and a recoverable error state.
+
+File validation should check the extension, content signature where applicable, encoding, maximum size, and whether the file is empty. A filename alone is not proof that a file is a valid PDF or text document. Uploaded files should be stored under generated storage names rather than trusting user-supplied paths. Original filenames should be retained as metadata for display and provenance.
+
+Text extraction is format-specific. PDF extraction commonly returns one text string per page, while plain-text extraction reads a UTF-8 stream. Scanned PDFs may contain page images but no selectable text; they require optical character recognition before text-based retrieval can work. Extraction quality should be inspected because malformed reading order, missing tables, headers, footers, and ligatures can affect downstream retrieval.
+
+A document should not be marked completed merely because the file was accepted or extraction started. Completion should mean that required processing steps succeeded and their outputs were persisted. If extraction produces no usable text, the document should enter a failed or review state with a diagnostic message. Reprocessing should be safe: replace prior derived chunks transactionally so a failed retry does not leave a partial set.
+
+Traceability metadata should include a stable document identifier, original filename, source page number, chunk index, ingestion timestamp, and processing status. These fields support debugging, citations, deletion, reprocessing, and evaluation. A retrieval result without source provenance is difficult to verify and unsuitable for auditable grounded answers.
+
+Operational checks should compare document status with persisted chunk counts. A completed document with zero chunks is an inconsistent state that should be investigated. A document with chunks but no embeddings is extracted but not yet searchable through dense semantic retrieval. Treat these states separately rather than reporting all of them as successfully indexed.

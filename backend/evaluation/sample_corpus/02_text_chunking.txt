@@ -1,0 +1,13 @@
+TEXT CHUNKING: BOUNDARIES, OVERLAP, AND SOURCE PROVENANCE
+
+Chunking divides extracted documents into smaller passages that can be embedded and retrieved independently. The objective is not simply to create equal-sized strings. A useful chunk should preserve enough local context to express a coherent fact, procedure, definition, or argument without becoming so large that unrelated topics are mixed together.
+
+Character-based chunking is straightforward and deterministic, but character count is only an approximation of model token count. Token-based chunking can align more closely with an embedding model's input limits. Whichever method is selected, the maximum chunk size and overlap should be configurable, validated, and documented.
+
+Overlap carries context across adjacent chunk boundaries. For example, if a paragraph is split between two chunks, a modest overlap can preserve a definition or sentence that would otherwise be separated from its explanation. Excessive overlap creates near-duplicate chunks, increases storage and embedding cost, and can cause top-k results to be dominated by repeated text. Overlap should therefore be measured rather than assumed to improve retrieval.
+
+Page-aware chunking should avoid merging unrelated pages when page-level citations are required. Each chunk should retain page_start and page_end values, even when a chunking strategy later supports multi-page passages. For HTML or Markdown sources, analogous provenance can include headings, section paths, and source URLs.
+
+Chunk identifiers should be stable enough to connect embeddings, retrieval results, evaluation labels, and citations. A deterministic identifier can be derived from the document identity, chunk position, and content. If the content or chunking configuration changes, the identifier should change so that old labels do not silently point to different text.
+
+A practical chunking review examines boundary quality, repeated content, very short fragments, oversized passages, and whether a human can understand each chunk without reading the entire source. Retrieval evaluation should include questions whose answers lie near chunk boundaries, because those cases reveal whether overlap and segmentation preserve the needed context.

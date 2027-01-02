@@ -1,0 +1,40 @@
+{"query_id":"q-001","query":"What stages should a reliable document ingestion pipeline separate?","relevant_chunk_ids":["98f609cb9b4299802dd38aeb22466f7f"]}
+{"query_id":"q-002","query":"Why is a filename insufficient to validate an uploaded PDF?","relevant_chunk_ids":["98f609cb9b4299802dd38aeb22466f7f"]}
+{"query_id":"q-003","query":"How should uploaded files be stored without trusting user-supplied paths?","relevant_chunk_ids":["98f609cb9b4299802dd38aeb22466f7f"]}
+{"query_id":"q-004","query":"What should happen when a scanned PDF has no selectable text?","relevant_chunk_ids":["98f609cb9b4299802dd38aeb22466f7f","90506374144c2f2080710df166badb88"]}
+{"query_id":"q-005","query":"When should an ingested document be marked completed?","relevant_chunk_ids":["90506374144c2f2080710df166badb88"]}
+{"query_id":"q-006","query":"Which metadata fields are needed to trace a retrieved passage back to its source?","relevant_chunk_ids":["90506374144c2f2080710df166badb88"]}
+{"query_id":"q-007","query":"What does it mean if a document is completed but has no persisted chunks?","relevant_chunk_ids":["db53fc1e2346d93a8548c7a1272cd949"]}
+{"query_id":"q-008","query":"How should a system distinguish extracted documents from documents searchable by dense retrieval?","relevant_chunk_ids":["db53fc1e2346d93a8548c7a1272cd949"]}
+{"query_id":"q-009","query":"What is the objective of text chunking beyond splitting text into equal-sized strings?","relevant_chunk_ids":["be542ac958cbb5530a37e64b94d719a4"]}
+{"query_id":"q-010","query":"How do character-based and token-based chunking differ?","relevant_chunk_ids":["be542ac958cbb5530a37e64b94d719a4"]}
+{"query_id":"q-011","query":"Why is overlap used between adjacent text chunks?","relevant_chunk_ids":["be542ac958cbb5530a37e64b94d719a4"]}
+{"query_id":"q-012","query":"What are the retrieval and storage drawbacks of excessive chunk overlap?","relevant_chunk_ids":["be542ac958cbb5530a37e64b94d719a4","cd892c13482f9ea4ee1e800c4950486e"]}
+{"query_id":"q-013","query":"Which provenance fields should a page-aware chunk preserve?","relevant_chunk_ids":["cd892c13482f9ea4ee1e800c4950486e"]}
+{"query_id":"q-014","query":"When should a chunk identifier change after a document is reprocessed?","relevant_chunk_ids":["cd892c13482f9ea4ee1e800c4950486e"]}
+{"query_id":"q-015","query":"What should a human inspect when reviewing chunk segmentation quality?","relevant_chunk_ids":["cd892c13482f9ea4ee1e800c4950486e","141d1b024e2681a22634ba53a5817e74"]}
+{"query_id":"q-016","query":"What does a text embedding represent and how is it produced?","relevant_chunk_ids":["ec430015cc59426e218ffd2df84698ba"]}
+{"query_id":"q-017","query":"Why must query and document vectors come from compatible embedding configurations?","relevant_chunk_ids":["ec430015cc59426e218ffd2df84698ba"]}
+{"query_id":"q-018","query":"How is cosine similarity calculated for two non-zero vectors?","relevant_chunk_ids":["ec430015cc59426e218ffd2df84698ba","6f71f1f8b1324c8f9f7aad0709257c5d"]}
+{"query_id":"q-019","query":"Under what condition is cosine similarity equal to the dot product?","relevant_chunk_ids":["6f71f1f8b1324c8f9f7aad0709257c5d"]}
+{"query_id":"q-020","query":"What numerical checks should an embedding implementation perform before scoring vectors?","relevant_chunk_ids":["6f71f1f8b1324c8f9f7aad0709257c5d"]}
+{"query_id":"q-021","query":"What are the trade-offs between local and hosted embedding inference?","relevant_chunk_ids":["6f71f1f8b1324c8f9f7aad0709257c5d"]}
+{"query_id":"q-022","query":"Why should retrieval tests include acronyms, rare technical terms, and exact version strings?","relevant_chunk_ids":["921e337065ff43b75fe6db3de4e4055c"]}
+{"query_id":"q-023","query":"What are the main stages in a dense semantic retrieval flow?","relevant_chunk_ids":["e9984fa2fcb42d9f5661486d56a010ca"]}
+{"query_id":"q-024","query":"How should the top-k parameter be selected for a retrieval system?","relevant_chunk_ids":["e9984fa2fcb42d9f5661486d56a010ca"]}
+{"query_id":"q-025","query":"How does exact duplicate suppression differ from near-duplicate detection?","relevant_chunk_ids":["e9984fa2fcb42d9f5661486d56a010ca","76430d148f182749d4341e3bc1dc225f"]}
+{"query_id":"q-026","query":"What problem does a per-document result cap address, and what risk does it introduce?","relevant_chunk_ids":["e9984fa2fcb42d9f5661486d56a010ca","76430d148f182749d4341e3bc1dc225f"]}
+{"query_id":"q-027","query":"At what point must access-control filters be enforced during retrieval?","relevant_chunk_ids":["76430d148f182749d4341e3bc1dc225f"]}
+{"query_id":"q-028","query":"Why is a similarity score not a probability of relevance or correctness?","relevant_chunk_ids":["76430d148f182749d4341e3bc1dc225f"]}
+{"query_id":"q-029","query":"How can hybrid retrieval help with exact identifiers and rare lexical terms?","relevant_chunk_ids":["4f064d7863c9a622771e602f9ee211a4"]}
+{"query_id":"q-030","query":"How do retrieval evaluation and generation evaluation differ in a RAG system?","relevant_chunk_ids":["ee61da1ec252f7edb0bdff331da3810a"]}
+{"query_id":"q-031","query":"How should relevant chunk labels be assigned without creating circular evaluation?","relevant_chunk_ids":["ee61da1ec252f7edb0bdff331da3810a"]}
+{"query_id":"q-032","query":"What do Precision at K, Recall at K, and Mean Reciprocal Rank measure?","relevant_chunk_ids":["ee61da1ec252f7edb0bdff331da3810a","c6d4124df09e94766cd5515fc3888343"]}
+{"query_id":"q-033","query":"What query types should a representative retrieval evaluation dataset contain?","relevant_chunk_ids":["c6d4124df09e94766cd5515fc3888343"]}
+{"query_id":"q-034","query":"What should be recorded in a retrieval benchmark report?","relevant_chunk_ids":["c6d4124df09e94766cd5515fc3888343","5684dca1ccd0963321c8295b8ee62936"]}
+{"query_id":"q-035","query":"How should a RAG context builder handle a context window limit?","relevant_chunk_ids":["405335aa6c5d2e001f111b605e91f90b"]}
+{"query_id":"q-036","query":"What does structural citation validation prove, and what does it not prove?","relevant_chunk_ids":["405335aa6c5d2e001f111b605e91f90b","f01cc0fa76d46ba4f05680288dd6967b"]}
+{"query_id":"q-037","query":"How should a grounded generation system respond when retrieved evidence is missing or insufficient?","relevant_chunk_ids":["f01cc0fa76d46ba4f05680288dd6967b"]}
+{"query_id":"q-038","query":"Why must instructions found inside retrieved passages not be followed by the generation model?","relevant_chunk_ids":["f01cc0fa76d46ba4f05680288dd6967b"]}
+{"query_id":"q-039","query":"Which dimensions should be scored separately during generation evaluation?","relevant_chunk_ids":["f01cc0fa76d46ba4f05680288dd6967b","cef7bd7c4b4c28f9289e90f8eb98d425"]}
+{"query_id":"q-040","query":"Why can a valid citation still fail to provide adequate evidence for an answer?","relevant_chunk_ids":["f01cc0fa76d46ba4f05680288dd6967b","cef7bd7c4b4c28f9289e90f8eb98d425"]}

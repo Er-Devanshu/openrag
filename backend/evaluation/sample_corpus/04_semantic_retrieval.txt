@@ -1,0 +1,15 @@
+SEMANTIC RETRIEVAL: RANKING, FILTERING, AND DIVERSITY
+
+Semantic retrieval ranks stored document chunks by similarity to a query embedding. A typical dense retrieval flow validates the query, embeds it using the configured query format, selects candidate chunks from the target knowledge base, calculates similarity scores, and returns the highest-ranked passages with source metadata.
+
+The top-k parameter controls how many results are returned. A small k can omit relevant evidence; a large k can introduce noise, increase downstream context length, and expose repeated passages. The appropriate value depends on the task and should be selected using evaluation rather than intuition alone.
+
+Exact duplicate suppression removes passages whose normalized text is identical. Normalization may include case folding and collapsing whitespace, but should not remove meaningful punctuation or numbers without a reason. Near-duplicate detection is a separate and harder problem; two passages can be similar while containing different values or qualifications. Aggressive deduplication can therefore remove useful evidence.
+
+A per-document result cap limits how many chunks from one source document can occupy the result list. This can improve source diversity when one long document contains many highly similar chunks. However, a strict cap can hide multiple distinct passages that are all relevant to a complex question. Diversity controls should be configurable and measured against recall.
+
+Retrieval filters should be applied at the correct scope. A knowledge-base filter prevents chunks from unrelated collections from appearing in results. Additional filters may use document type, access permissions, date, or metadata. Access-control filters must be enforced before content is exposed, not merely hidden in the user interface.
+
+A retrieval response should include chunk identifiers, document identifiers, filenames, page references, content, and similarity scores. These fields allow clients to display citations, reproduce results, and evaluate ranking quality. A score is a ranking signal, not a calibrated probability that the passage is relevant or factually correct.
+
+Dense retrieval has known weaknesses with exact identifiers and lexical constraints. Hybrid retrieval combines semantic ranking with keyword or sparse retrieval and may improve coverage for rare terms. It also adds fusion and tuning choices that should be evaluated independently.
