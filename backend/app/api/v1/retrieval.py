@@ -25,7 +25,7 @@ def search_knowledge_base_endpoint(
     payload: RetrievalRequest,
     db: Session = Depends(get_db),
 ) -> RetrievalResponse:
-    """Search embedded chunks in a knowledge base using semantic similarity."""
+    """Search embedded chunks using similarity and diversity controls."""
 
     if db.get(KnowledgeBase, knowledge_base_id) is None:
         raise HTTPException(
@@ -42,6 +42,7 @@ def search_knowledge_base_endpoint(
             provider=provider,
             db=db,
             top_k=payload.top_k,
+            max_chunks_per_document=payload.max_chunks_per_document,
         )
     except ValueError as exc:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(exc)) from exc

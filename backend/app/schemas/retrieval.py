@@ -8,6 +8,7 @@ class RetrievalRequest(BaseModel):
 
     query: str = Field(min_length=1, max_length=4000)
     top_k: int = Field(default=5, ge=1, le=50)
+    max_chunks_per_document: int = Field(default=2, ge=1, le=50)
 
 
 class RetrievedChunk(BaseModel):
