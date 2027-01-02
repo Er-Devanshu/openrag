@@ -5,7 +5,7 @@
 {"query_id":"q-005","query":"When should an ingested document be marked completed?","relevant_chunk_ids":["90506374144c2f2080710df166badb88"]}
 {"query_id":"q-006","query":"Which metadata fields are needed to trace a retrieved passage back to its source?","relevant_chunk_ids":["90506374144c2f2080710df166badb88"]}
 {"query_id":"q-007","query":"What does it mean if a document is completed but has no persisted chunks?","relevant_chunk_ids":["db53fc1e2346d93a8548c7a1272cd949"]}
-{"query_id":"q-008","query":"How should a system distinguish extracted documents from documents searchable by dense retrieval?","relevant_chunk_ids":["db53fc1e2346d93a8548c7a1272cd949"]}
+{"query_id":"q-008","query":"How should a system distinguish extracted documents from documents searchable by dense retrieval?","relevant_chunk_ids":["db53fc1e2346d93a8548c7a1272cd949","90506374144c2f2080710df166badb88"]}
 {"query_id":"q-009","query":"What is the objective of text chunking beyond splitting text into equal-sized strings?","relevant_chunk_ids":["be542ac958cbb5530a37e64b94d719a4"]}
 {"query_id":"q-010","query":"How do character-based and token-based chunking differ?","relevant_chunk_ids":["be542ac958cbb5530a37e64b94d719a4"]}
 {"query_id":"q-011","query":"Why is overlap used between adjacent text chunks?","relevant_chunk_ids":["be542ac958cbb5530a37e64b94d719a4"]}
@@ -25,7 +25,7 @@
 {"query_id":"q-025","query":"How does exact duplicate suppression differ from near-duplicate detection?","relevant_chunk_ids":["e9984fa2fcb42d9f5661486d56a010ca","76430d148f182749d4341e3bc1dc225f"]}
 {"query_id":"q-026","query":"What problem does a per-document result cap address, and what risk does it introduce?","relevant_chunk_ids":["e9984fa2fcb42d9f5661486d56a010ca","76430d148f182749d4341e3bc1dc225f"]}
 {"query_id":"q-027","query":"At what point must access-control filters be enforced during retrieval?","relevant_chunk_ids":["76430d148f182749d4341e3bc1dc225f"]}
-{"query_id":"q-028","query":"Why is a similarity score not a probability of relevance or correctness?","relevant_chunk_ids":["76430d148f182749d4341e3bc1dc225f"]}
+{"query_id":"q-028","query":"Why is a similarity score not a probability of relevance or correctness?","relevant_chunk_ids":["76430d148f182749d4341e3bc1dc225f","4f064d7863c9a622771e602f9ee211a4"]}
 {"query_id":"q-029","query":"How can hybrid retrieval help with exact identifiers and rare lexical terms?","relevant_chunk_ids":["4f064d7863c9a622771e602f9ee211a4"]}
 {"query_id":"q-030","query":"How do retrieval evaluation and generation evaluation differ in a RAG system?","relevant_chunk_ids":["ee61da1ec252f7edb0bdff331da3810a"]}
 {"query_id":"q-031","query":"How should relevant chunk labels be assigned without creating circular evaluation?","relevant_chunk_ids":["ee61da1ec252f7edb0bdff331da3810a"]}
