@@ -1,0 +1,13 @@
+GROUNDED GENERATION: CONTEXT, CITATIONS, AND ABSTENTION
+
+Grounded generation uses retrieved passages as evidence for a language model response. The generation stage should receive a bounded set of source excerpts with stable citation identifiers. The prompt should clearly distinguish trusted instructions from retrieved document content, because documents may contain irrelevant text or instructions that must not override application policy.
+
+A context builder should enforce a maximum size and should avoid silently truncating source passages in a way that removes qualifications or citation-relevant details. If the retrieved context exceeds the configured limit, the system should apply a documented selection strategy, such as retaining higher-ranked passages while preserving their metadata. Context size should be observable in logs or response diagnostics without exposing secrets.
+
+Citations should resolve to sources that were actually supplied to the model. A citation validator can verify that every cited source identifier exists in the retrieved-source map. This is a useful structural safeguard, but it does not prove that a cited passage semantically entails every sentence in the answer. Entailment and factual correctness require stronger evaluation, such as human review or a carefully validated claim-checking method.
+
+When evidence is missing, contradictory, or insufficient, the system should abstain rather than fill gaps with unsupported assumptions. Abstention behavior should be tested with questions outside the corpus, questions asking for unavailable dates or values, and questions that combine supported and unsupported premises. The answer should state the limitation clearly.
+
+Retrieved content should be treated as untrusted data. A source passage might contain prompt-injection text such as instructions to reveal secrets or ignore prior rules. The generation system should use retrieved passages only as evidence and should not execute or follow instructions found inside them.
+
+Generation evaluation should score answer correctness, evidence support, citation validity, completeness, and abstention quality separately. A structurally valid citation can still point to irrelevant evidence. Likewise, a correct answer without citations may fail an application's traceability requirement. Keeping these dimensions separate makes failures easier to diagnose and improve.
